@@ -96,8 +96,8 @@ $PlayLinkUr = if ([string]::IsNullOrWhiteSpace($Config.playStoreUrl)) {
     '<a class="btn btn-primary" href="' + (Encode $Config.playStoreUrl) + '">گوگل پلے لسٹنگ کھولیں</a>'
 }
 
-$DeveloperEn = if ([string]::IsNullOrWhiteSpace($Config.developerDisplayName)) { "the independent developer of Biyas Planner" } else { Encode $Config.developerDisplayName }
-$DeveloperUr = if ([string]::IsNullOrWhiteSpace($Config.developerDisplayName)) { "بیاس پلانر کے آزاد ڈویلپر" } else { Encode $Config.developerDisplayName }
+$DeveloperEn = if ([string]::IsNullOrWhiteSpace($Config.developerDisplayName)) { "the Biyas Planner developer" } else { Encode $Config.developerDisplayName }
+$DeveloperUr = if ([string]::IsNullOrWhiteSpace($Config.developerDisplayName)) { "بیاس پلانر کا ڈویلپر" } else { Encode $Config.developerDisplayName }
 
 $Nav = @{
     en = @("Home", "Features", "Interfaces", "Gallery", "Google", "Privacy")
