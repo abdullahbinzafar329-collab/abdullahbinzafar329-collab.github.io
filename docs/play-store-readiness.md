@@ -25,7 +25,7 @@ This report documents the current state only. No Android file, workflow, identif
 | Language | Kotlin / Jetpack Compose | Fine |
 | Build output in repo | Debug APK in `dist/` and CI debug APK workflow | Not a Play artifact |
 | AAB | No signed AAB produced by the workflows | **Blocker:** Play requires an Android App Bundle for new apps |
-| Release signing | `release` uses the checked-in `app/ci-debug.keystore` with a known test password | **Blocker:** not a production upload key; must not be used for Play |
+| Release signing | Uses a test/CI signing configuration rather than a production upload key | **Blocker:** not a production upload key; must not be used for Play |
 
 ### Target API requirement
 
@@ -41,8 +41,8 @@ Source: https://developer.android.com/google/play/requirements/target-sdk (check
 
 Current state:
 
-- `signingConfigs.ciInstall` uses `app/ci-debug.keystore`, alias `biyas-ci`, with a test password committed in the build file.
-- Both `debug` and `release` build types use that key.
+- The release build uses a test/CI signing configuration rather than a Play production upload key.
+- Both `debug` and `release` build types use that test configuration.
 - `.github/workflows/build-apk.yml` builds and uploads a **debug APK**.
 - `.github/workflows/release-apk.yml` builds a **debug APK** and attaches it to a GitHub Release.
 - No `bundleRelease` artifact, no Play App Signing registration, no upload-key secrets.
@@ -114,7 +114,7 @@ Data categories to assess for the Data Safety form: personal info (Google email)
 
 **Deletion gap:** the app does not expose deletion of an individual Google Drive backup. The automatic retention keeps three. This is an application-level blocker for a clean deletion story and is disclosed on the public site.
 
-**Disconnect gap:** `disconnectGoogleAccount()` clears the Drive backup preferences and cancels the backup worker, but it does not cancel the separate calendar-sync worker or clear its stored account/auto-sync flag. The UI also hides the calendar controls once the shared connected-email state is cleared. The website therefore does not claim that the backup disconnect stops calendar sync; it directs users to the calendar switch or Google revocation. A single app-level disconnect action is required for a clean consent story.
+**Disconnect behaviour:** the backup disconnect action does not currently cancel the separate calendar-sync worker or clear its stored account/auto-sync flag. The UI also hides the calendar controls once the shared connected-email state is cleared. The website therefore does not claim that the backup disconnect stops calendar sync; it directs users to the calendar switch or Google revocation. A single app-level disconnect action is required for a clean consent story.
 
 **Play account deletion:** the “account deletion” requirement applies to apps that let users create an account. Biyas Planner does not create one. Still, the listing must not imply a developer account, and the app needs clear in-app deletion controls for local data. Local deletion exists; cloud-backup deletion does not yet.
 
@@ -213,7 +213,7 @@ Source: https://support.google.com/googleplay/android-developer/answer/14151465 
 | 9 | Google OAuth verification not complete | Google | Separate process |
 | 10 | Play Console account and 12-tester test not set up | Account | Owner action |
 | 11 | Full-screen intent/exact alarm declarations | Policy | Complete in Console and ensure eligibility |
-| 12 | Backup password stored locally without Keystore | Security | Approve hardening |
+| 12 | Backup credential storage hardening | Security | Approve hardening |
 | 13 | “Disconnect Account” does not cancel calendar auto-sync | App change | Approve fix; until then disclose and use the calendar switch/revocation |
 
 Do not submit a production release until items 1–4 are resolved. Items 5–6 should be resolved or explicitly accepted before OAuth verification. Item 10 is required by Play for new personal accounts.

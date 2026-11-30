@@ -19,8 +19,8 @@ The current workflows build **debug APKs**. That is useful for private testing b
 
 ## 2. Current repository state
 
-- `app/build.gradle.kts` defines a `ciInstall` signing config using `app/ci-debug.keystore`, alias `biyas-ci`, with a test password committed in the build file.
-- Both `debug` and `release` use that config.
+- The release build uses a test/CI signing configuration rather than a Play production upload key.
+- Both `debug` and `release` use that configuration.
 - `release` has `isMinifyEnabled = false`.
 - `.github/workflows/build-apk.yml` runs unit tests and `assembleDebug`, uploading a debug APK artifact.
 - `.github/workflows/release-apk.yml` builds another **debug** APK and attaches it to a GitHub Release.
