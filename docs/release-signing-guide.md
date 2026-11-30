@@ -124,7 +124,7 @@ This is a proposal, not a committed workflow. It also assumes the Gradle file ha
 ## 6. Pre-upload checks
 
 - [ ] targetSdk/compileSdk meet the current Play requirement (API 36 from 31 Aug 2026).
-- [ ] Release build uses the upload key, not `ci-debug.keystore`.
+- [ ] Release build uses the upload key, not a test/CI key.
 - [ ] AAB is signed and verified.
 - [ ] Version code incremented.
 - [ ] Unit tests pass.
