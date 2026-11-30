@@ -134,7 +134,8 @@
       <div class="grid grid-3">
         <article class="card reveal">
           <h3>Disconnect in the app</h3>
-          <p>“Disconnect Account” clears the locally stored Google account and backup settings, stops scheduled cloud backup and stops using the calendar account. Existing Drive files and Google Calendar events are preserved.</p>
+          <p>“Disconnect Account” in the backup section clears the locally stored backup account and settings and stops scheduled Drive backups. Calendar synchronization has its own automatic-sync control and is <strong>not cancelled by the backup disconnect</strong>; turn it off in Calendar settings before disconnecting, or revoke Google access to stop it immediately. Existing Drive files and Google Calendar events are preserved.</p>
+          <p class="card-note">An app-level fix to make one disconnect action cancel both backup and calendar sync is recorded as a release-readiness item. Until it is released, use the separate calendar switch or revoke access.</p>
         </article>
         <article class="card reveal" style="--delay:60ms">
           <h3>Revoke Google access</h3>

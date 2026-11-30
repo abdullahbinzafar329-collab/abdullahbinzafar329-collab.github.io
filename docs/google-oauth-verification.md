@@ -175,6 +175,7 @@ A website and a privacy policy alone do not constitute OAuth compliance. The app
 5. **App-level deletion gap** — individual Drive backup deletion is not exposed in the app.
 6. **Scope breadth** — `auth/calendar` is broader than the dedicated-calendar use case; justification or a narrower-scope update is needed.
 7. **Verification status** — do not change the public site to say “verified” until Google approves. The site currently states that verification is not complete.
+8. **Disconnect behaviour** — the backup “Disconnect Account” action does not cancel calendar auto-sync. The public pages disclose this and direct users to the calendar switch or revocation. An app-level fix is required for a clean verification demonstration.
 
 ---
 

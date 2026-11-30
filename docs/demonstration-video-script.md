@@ -97,10 +97,10 @@ Do not show a real production backup.
 
 ### 5:10–5:40 — Disconnect and revoke
 
-**Show:** **Disconnect Account** in the app; show that the account is no longer connected. Optionally open `https://myaccount.google.com/connections` and show Biyas Planner in the list (do not complete the revocation in the recording if it would disrupt the demo; show the page).
+**Show:** turn off automatic calendar synchronization in Calendar settings, then use **Disconnect Account** in the backup section; show that the account is no longer connected. Optionally open `https://myaccount.google.com/connections` and show Biyas Planner in the list (do not complete the revocation in the recording if it would disrupt the demo; show the page).
 
 **Narration:**
-> “The user can disconnect the account inside the app. They can also revoke access from their Google Account connections page. Disconnecting does not delete existing Google Calendar events or Drive backups; those are separate deletions.”
+> “The user can disable calendar synchronization and disconnect the backup account. At the moment the backup disconnect does not cancel calendar auto-sync by itself, so the calendar switch is turned off first; revoking access in the Google Account stops both immediately. Disconnecting does not delete existing Google Calendar events or Drive backups; those are separate deletions.”
 
 ### 5:40–6:20 — Privacy disclosures
 

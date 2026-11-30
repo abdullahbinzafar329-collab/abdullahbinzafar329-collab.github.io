@@ -177,6 +177,7 @@ Requirements: unlisted YouTube video, English narration, consent screen with app
 5. Individual Drive backup deletion is not exposed in the app.
 6. Calendar scope is broader than the dedicated-calendar use case; justification is honest but a reviewer may require narrowing.
 7. Google Play publication is separate and has its own blockers (target API 36, signing/AAB).
+8. The backup “Disconnect Account” action does not currently cancel calendar auto-sync; the site discloses this and directs users to the calendar switch or revocation. An app-level fix is needed for a clean consent story.
 
 ---
 

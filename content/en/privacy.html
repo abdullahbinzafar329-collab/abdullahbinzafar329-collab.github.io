@@ -121,7 +121,7 @@
           <li><strong>Data sent to Google:</strong> event title, event detail, start and end time, the device’s time zone, and the calendar identifier.</li>
           <li><strong>Data read from Google:</strong> your calendar list’s summaries and access roles, used only to locate or create the dedicated calendar. Biyas Planner does not import Google Calendar events into the planner or display your other calendars.</li>
           <li><strong>Storage:</strong> a local mapping table stores the account email, calendar ID, Google event ID, status and timestamps. The Google access token is obtained when needed and is not written into the app’s database or preferences.</li>
-          <li><strong>Control:</strong> you can enable or disable automatic synchronization, choose which planner categories are exported, run a manual sync, or turn calendar synchronization off. Deleting a planner record and running a sync deletes its mapped Google event.</li>
+          <li><strong>Control:</strong> you can enable or disable automatic synchronization, choose which planner categories are exported, run a manual sync, or turn calendar synchronization off. Deleting a planner record and running a sync deletes its mapped Google event. The backup section’s “Disconnect Account” action stops Drive backup but does not currently cancel calendar auto-sync; use the calendar switch or revoke Google access.</li>
           <li><strong>Retention:</strong> Google Calendar events remain in your Google account until you delete them in Google Calendar, delete the dedicated calendar, or delete them through a later sync. Disabling synchronization does not delete events that already exist.</li>
         </ul>
 
