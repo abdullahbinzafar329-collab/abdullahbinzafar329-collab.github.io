@@ -1,0 +1,119 @@
+  <section class="page-hero">
+    <div class="shell">
+      <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/index.html">Home</a><span>/</span><span>Security</span></nav>
+      <p class="eyebrow">Security &amp; data protection</p>
+      <h1>What is protected, and what still depends on you.</h1>
+      <p class="lead">Biyas Planner is a local-first application with several layers of protection. This page describes the mechanisms that are actually implemented, without claiming an audit, a certification or absolute security that does not exist.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="shell">
+      <div class="section-head reveal">
+        <p class="eyebrow">Implemented protections</p>
+        <h2>Layers that are present in the app.</h2>
+      </div>
+      <div class="grid grid-3">
+        <article class="card reveal">
+          <span class="icon-tile"><svg aria-hidden="true"><use href="#i-lock"></use></svg></span>
+          <h3>App lock</h3>
+          <p>A first-run PIN and password, two recovery questions, optional biometric unlock, a mandatory lock screen, configurable auto-lock and a manual lock action.</p>
+        </article>
+        <article class="card reveal" style="--delay:60ms">
+          <span class="icon-tile gold"><svg aria-hidden="true"><use href="#i-shield"></use></svg></span>
+          <h3>Credential hashing</h3>
+          <p>PIN, password and recovery answers are stored as salted PBKDF2 hashes, not plain text. Recovery answers are normalised before hashing so trivial spacing differences do not lock you out.</p>
+        </article>
+        <article class="card reveal" style="--delay:120ms">
+          <span class="icon-tile"><svg aria-hidden="true"><use href="#i-database"></use></svg></span>
+          <h3>Sensitive-field encryption</h3>
+          <p>Notes, journals, memories and scheduled message bodies are encrypted with AES-GCM using a key held by the Android Keystore, so the key is not stored in the app’s database.</p>
+        </article>
+        <article class="card reveal">
+          <span class="icon-tile gold"><svg aria-hidden="true"><use href="#i-cloud"></use></svg></span>
+          <h3>Encrypted backups</h3>
+          <p>Drive backups are encrypted with your backup password using PBKDF2-HMAC-SHA256 (120,000 iterations) and AES-256-GCM before upload. The password is not sent to Google or the developer.</p>
+        </article>
+        <article class="card reveal" style="--delay:60ms">
+          <span class="icon-tile"><svg aria-hidden="true"><use href="#i-plug"></use></svg></span>
+          <h3>Integration credentials</h3>
+          <p>Incoming local-API tokens are stored as SHA-256 verifiers. Outgoing secrets, OAuth tokens and backend device tokens are encrypted with the Android Keystore. Credentials are permission-scoped.</p>
+        </article>
+        <article class="card reveal" style="--delay:120ms">
+          <span class="icon-tile"><svg aria-hidden="true"><use href="#i-check"></use></svg></span>
+          <h3>Conservative defaults</h3>
+          <p>Android auto-backup is disabled. The local API binds to loopback by default. External integrations are disabled by default. Remote connections require HTTPS. Financial widget amounts are hidden by default.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-tight">
+    <div class="shell">
+      <div class="split">
+        <div class="reveal">
+          <p class="eyebrow">Honest limits</p>
+          <h2>The boundaries of these protections.</h2>
+          <p class="lead">Security is a property of the whole device and the people who use it, not only of the app. The following limitations are real and should inform how you use Biyas Planner.</p>
+          <ul class="check-list">
+            <li>The app has not undergone an independent third-party security audit or certification.</li>
+            <li>The Room database as a whole is not encrypted at the application layer; it relies on Android app sandboxing and device storage encryption.</li>
+            <li>The backup encryption password is kept locally so scheduled backups can run; it is protected by app storage and the device, not by the Android Keystore.</li>
+            <li>A compromised, rooted or unlocked device can expose data despite app-level protections.</li>
+            <li>The developer cannot recover a forgotten PIN, password, recovery answer or backup password.</li>
+            <li>Google and external services have their own security and availability limits.</li>
+            <li>A user-owned backend operator can read the data stored on that backend; the protocol does not provide end-to-end encryption against that operator.</li>
+          </ul>
+        </div>
+        <div class="split-media reveal">
+          <div class="callout rose">
+            <p><strong>No absolute claims.</strong> There is no “unhackable” app, no guarantee against data loss, and no claim that passing a build or a code review proves security. Treat your device, your backups and your credentials as part of the same system.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="shell">
+      <div class="section-head reveal">
+        <p class="eyebrow">Practical guidance</p>
+        <h2>Simple habits that materially help.</h2>
+      </div>
+      <div class="grid grid-2">
+        <div class="reveal">
+          <ul class="check-list" style="margin-top:0">
+            <li>Use a strong device lock and keep Android and Google Play services updated.</li>
+            <li>Use a unique app password and recovery answers that are not reused elsewhere.</li>
+            <li>Store your backup encryption password in a reputable password manager. Losing it means losing the backups.</li>
+            <li>Install Biyas Planner only from the official Google Play listing once it is published, not from forwarded APK files.</li>
+            <li>Test a restore before you rely on a backup, and keep an independent copy of important records.</li>
+            <li>Revoke API credentials, webhook secrets and backend tokens you no longer use.</li>
+          </ul>
+        </div>
+        <div class="reveal">
+          <ul class="check-list" style="margin-top:0">
+            <li>Do not expose the local API to an untrusted network without TLS and access controls.</li>
+            <li>Do not reuse the local API token in other apps or scripts you do not trust.</li>
+            <li>Inspect a URL before importing religious content; imports fetch the address you enter.</li>
+            <li>Be cautious with support messages: never send passwords, full financial records or private journal entries.</li>
+            <li>If you sell or give away a device, clear app storage and sign out of Google first.</li>
+            <li>If you suspect misuse, revoke Google access and rotate external credentials immediately.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-tight">
+    <div class="shell narrow">
+      <div class="reveal">
+        <h2>Reporting a security concern</h2>
+        <p>If you believe you have found a vulnerability, contact {{SECURITY_EMAIL_LINK}}. Include the app version, Android version, a clear description and reproduction steps. Do not include real user data, passwords or private records. Please allow reasonable time to investigate before public disclosure.</p>
+        <p>There is no paid bug-bounty programme and no formal security certification is claimed.</p>
+      </div>
+      <div class="callout reveal">
+        <p><strong>Data protection references.</strong> The <a href="/privacy.html">Privacy Policy</a> describes what is stored and transferred. The <a href="/data-deletion.html">Data Deletion page</a> describes how to remove it. The <a href="/google-integrations.html">Google integrations page</a> describes the exact Google scopes and data flows.</p>
+      </div>
+    </div>
+  </section>

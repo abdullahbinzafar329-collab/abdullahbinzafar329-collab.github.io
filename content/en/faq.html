@@ -1,0 +1,87 @@
+  <section class="page-hero">
+    <div class="shell">
+      <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/index.html">Home</a><span>/</span><span>FAQ</span></nav>
+      <p class="eyebrow">Questions, answered plainly</p>
+      <h1>Frequently asked questions.</h1>
+      <p class="lead">Short answers to the questions that matter before you install, connect an account or rely on a backup. Each answer links to the detailed page where one exists.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="shell narrow">
+      <div class="faq-list reveal">
+        <details class="faq-item">
+          <summary>What is Biyas Planner?</summary>
+          <div class="faq-answer"><p>Biyas Planner is an offline-first Android personal planner that combines daily planning, tasks, habits, alarms, personal finance (Daily Expenses, ledger, KHAPA budgets), faith tools (prayer tracking, Namaz timings, Qibla, Quran PDF reading, a religious library) and deep personalization in one application. It is built by an individual developer and is not a bank, a financial adviser or a religious authority.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>Is Biyas Planner free?</summary>
+          <div class="faq-answer"><p>Yes. The current Android application is free to use. There are no active subscriptions or in-app purchases. Optional paid features may be introduced in the future; if they are, pricing and purchase terms will be disclosed before purchase and these policies will be updated.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>Does it work offline?</summary>
+          <div class="faq-answer"><p>The core planner works offline: dashboard, calendar, tasks, habits, alarms, finances, Quran tools you have imported, themes, widgets and local backups. Features that need a network — Google Calendar sync, Google Drive backup, Namaz timing retrieval, URL imports and external integrations — require connectivity when used. Optional automatic sync and backup use Android WorkManager and may be deferred by the system.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>Is Google account access mandatory?</summary>
+          <div class="faq-answer"><p>No. You can use Biyas Planner without connecting a Google account. Google authorization is requested only for the optional Google Calendar export and Google Drive backup. The app’s PIN, password and biometric lock are separate local controls and do not involve Google.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>Why does Biyas Planner request Google Calendar access?</summary>
+          <div class="faq-answer"><p>To keep a copy of selected planner records in a dedicated “Biyas Planner” calendar. The app creates or locates that calendar, then creates, updates and deletes its events when you run a sync. It does not import your other Google calendars into the planner. The exact scope is <code>https://www.googleapis.com/auth/calendar</code>. See <a href="/google-integrations.html">Google integrations</a> for the full data flow.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>Why does Biyas Planner request Google Drive access?</summary>
+          <div class="faq-answer"><p>To store password-encrypted backups in the hidden app-data folder of your own Google Drive. The app-data scope (<code>https://www.googleapis.com/auth/drive.appdata</code>) allows access only to files Biyas Planner created in that folder; it cannot browse your other Drive files. The backup password is separate from your Google password, and the developer cannot read the backups.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>Where is application data stored?</summary>
+          <div class="faq-answer"><p>Planner records live in a Room database in the app’s private storage on your device. Preferences are stored in Android DataStore. Notes, journals, memories and scheduled message bodies receive additional AES-GCM encryption with an Android Keystore key. Cloud backups go to your own Google Drive only when you enable them; external integrations go only to services you configure.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>Can I delete my data?</summary>
+          <div class="faq-answer"><p>Yes, at several levels: delete individual records inside the app, clear the app’s storage to remove all local data, delete Google Calendar events or the dedicated calendar, and revoke Google access. Note that uninstalling does not delete Google Drive backups, Google Calendar events or data sent to external services. The <a href="/data-deletion.html">Data Deletion page</a> explains each action, including the current limitation on deleting an individual Drive backup from inside the app.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>How do I revoke Google access?</summary>
+          <div class="faq-answer"><p>Open <a href="https://myaccount.google.com/connections" target="_blank">Google Account connections</a>, find Biyas Planner and remove its access. You can also disconnect the account inside the app. Revoking access stops future authorization but does not by itself delete calendar events or backup files that already exist.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>Does Biyas Planner require a cloud subscription?</summary>
+          <div class="faq-answer"><p>No. There is no developer-operated cloud service and no required subscription. Normal use is local. Google Drive backup uses your own Google account’s storage, and external integrations are optional and self-funded.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>Can I connect external software?</summary>
+          <div class="faq-answer"><p>Yes, optionally. Biyas Planner provides a loopback local API, a user-owned backend protocol, outgoing REST connections and signed webhooks. The system is disabled by default. You are responsible for the external service, its hosting, credentials and compliance. Not every third-party product will be compatible without an adapter.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>Are advertisements currently present?</summary>
+          <div class="faq-answer"><p>No. The current application contains no advertising SDK and displays no advertisements. If advertising is introduced later, the Privacy Policy, in-app disclosures and Google Play Data Safety declaration will be updated, and any required consent will be obtained first. Google user data will not be used for advertising.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>Is Biyas Planner available on Google Play?</summary>
+          <div class="faq-answer"><p>Not yet. The Google Play release is currently being prepared. This website will link to the official listing only after it is approved and public. There is no download button or shared APK on this site. See <a href="/download.html">Download &amp; availability</a>.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>Is an iOS version available?</summary>
+          <div class="faq-answer"><p>No. An iOS counterpart is in phased development and is not publicly available. It is not a completed or released product, and no App Store date is being announced.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>Why do I see “Google hasn’t verified this app”?</summary>
+          <div class="faq-answer"><p>Biyas Planner has not yet completed Google’s OAuth verification for its sensitive Calendar scope. Google shows the standard warning until that review is complete. The developer is preparing the required branding, domain and scope verification submission; the warning is not a sign of a virus. Do not expect the warning to disappear merely because the app is published or because its OAuth status is changed to production. See <a href="/google-integrations.html">Google integrations</a> for the current status.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>Is my data encrypted?</summary>
+          <div class="faq-answer"><p>Some of it receives additional application-level encryption: notes, journals, memories, scheduled message bodies, integration secrets and cloud backup payloads. The Room database as a whole relies on Android app sandboxing and device storage encryption. The app lock credentials are stored as salted PBKDF2 hashes. No system is completely secure, and there has been no independent security audit. See <a href="/security.html">Security</a>.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>Can I use Biyas Planner on more than one device?</summary>
+          <div class="faq-answer"><p>There is no developer-operated multi-device sync. You can move data by creating a backup and restoring it on another installation where supported, but notes and other Keystore-encrypted fields may not be readable on a different device because the encryption key is device-bound. Test a restoration before relying on this workflow, and do not assume real-time sync between devices.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>Is Biyas Planner a bank or financial adviser?</summary>
+          <div class="faq-answer"><p>No. It is a personal record-keeping tool. It does not hold funds, execute payments, verify transactions or provide regulated financial advice. Its totals and PDF reports are arithmetic on the data you enter.</p></div>
+        </details>
+      </div>
+    </div>
+  </section>

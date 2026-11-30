@@ -1,0 +1,94 @@
+  <section class="page-hero">
+    <div class="shell">
+      <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/index.html">Home</a><span>/</span><span>Support</span></nav>
+      <p class="eyebrow">Support &amp; contact</p>
+      <h1>A direct line to the developer.</h1>
+      <p class="lead">Biyas Planner is built by one individual developer. Support is email-based: there is no call centre, no paid support plan and no contact-form backend. Clear, specific messages are the fastest way to get a useful answer.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="shell">
+      {{CONTACT_NOTICE}}
+      <div class="contact-grid" style="margin-top:1.2rem">
+        <div class="contact-card reveal">
+          <h3>General support</h3>
+          <p>Questions about features, installation, updates, the website or how something is supposed to work.</p>
+          {{SUPPORT_EMAIL_LINK}}
+        </div>
+        <div class="contact-card reveal" style="--delay:60ms">
+          <h3>Privacy enquiries</h3>
+          <p>Questions about this policy, what is stored, Google data handling or a privacy request.</p>
+          {{PRIVACY_EMAIL_LINK}}
+        </div>
+        <div class="contact-card reveal" style="--delay:120ms">
+          <h3>Security reports</h3>
+          <p>Responsible disclosure of a vulnerability. Do not include real user data or passwords.</p>
+          {{SECURITY_EMAIL_LINK}}
+        </div>
+        <div class="contact-card reveal" style="--delay:180ms">
+          <h3>Data deletion</h3>
+          <p>Help understanding which deletion action removes which data. The developer cannot perform remote deletion.</p>
+          <a href="/data-deletion.html">Read the deletion guide</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-tight">
+    <div class="shell">
+      <div class="split">
+        <div class="reveal">
+          <p class="eyebrow">Bug reports</p>
+          <h2>What to include.</h2>
+          <p class="lead">A report that can be reproduced can usually be fixed. Please include:</p>
+          <ul class="check-list">
+            <li>App version and version code, shown in Settings → App version.</li>
+            <li>Android version and device model.</li>
+            <li>The module and the exact steps that led to the problem.</li>
+            <li>What you expected and what happened instead.</li>
+            <li>A screenshot only if it contains no personal, financial or journal information.</li>
+            <li>Whether the issue happens offline, after a restart, or only with an integration enabled.</li>
+          </ul>
+        </div>
+        <div class="split-media reveal">
+          <p class="eyebrow">Feature requests</p>
+          <h2>What to include.</h2>
+          <p class="lead">Describe the problem you want solved, not only the interface you imagine. That makes it possible to judge whether the feature fits the offline-first design and the current data model.</p>
+          <ul class="check-list">
+            <li>Who the feature is for and when it would be used.</li>
+            <li>What you do today instead, and why it is insufficient.</li>
+            <li>Whether it requires a network, a Google account or an external service.</li>
+            <li>Whether it should work in all six interface profiles and as a widget.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="shell">
+      <div class="section-head reveal">
+        <p class="eyebrow">Boundaries</p>
+        <h2>What support cannot do.</h2>
+      </div>
+      <div class="grid grid-3">
+        <article class="card reveal"><h3>Recover your credentials</h3><p>The developer cannot retrieve a forgotten PIN, password, recovery answer or backup encryption password. They are not stored in a form the developer can read.</p></article>
+        <article class="card reveal" style="--delay:60ms"><h3>Read your data</h3><p>The developer cannot open your local database, Google Drive backup files or Google Calendar, and cannot restore a planner for you.</p></article>
+        <article class="card reveal" style="--delay:120ms"><h3>Guarantee a timeline</h3><p>Support is best-effort from an individual developer. No response time, fix date or feature date is guaranteed. Urgent financial, legal or religious decisions should not depend on a support reply.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-tight">
+    <div class="shell narrow">
+      <div class="callout reveal">
+        <p><strong>Contact configuration note.</strong> The email addresses on this page are controlled by <code>config/site.config.json</code>. If a field shows “pending configuration”, the developer has not yet added that address. No address, phone number or office is invented on this website.</p>
+      </div>
+      <div class="reveal">
+        <h2>Developer</h2>
+        <p>{{DEVELOPER_NAME}}, an individual developer based in Pakistan. Biyas Planner is not a registered company and does not claim an office address or a company registration number.</p>
+        <p>For privacy-specific requests, use the privacy contact above. For general product questions, use general support. For a vulnerability, use the security contact and allow reasonable time for investigation.</p>
+      </div>
+    </div>
+  </section>

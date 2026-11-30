@@ -1,0 +1,28 @@
+{
+  "appName": "Biyas Planner",
+  "baseUrl": "https://abdullahbinzafar329-collab.github.io",
+  "repoUrl": "https://github.com/abdullahbinzafar329-collab/abdullahbinzafar329-collab.github.io",
+  "developerDisplayName": "",
+  "supportEmail": "",
+  "privacyEmail": "",
+  "generalEmail": "",
+  "securityEmail": "",
+  "playStoreUrl": "",
+  "androidReleaseStatus": "preparing",
+  "androidVersion": "1.4.0",
+  "androidVersionCode": "9",
+  "minAndroid": "8.0",
+  "packageId": "com.techaccuracy.biyasplanner",
+  "iosStatus": "in-development",
+  "privacyEffective": "30 November 2026",
+  "termsEffective": "30 November 2026",
+  "lastUpdated": "30 November 2026",
+  "governingLaw": "Pakistan",
+  "analytics": {
+    "enabled": false,
+    "provider": "",
+    "note": "No analytics provider is bundled. The site works without analytics."
+  },
+  "searchConsoleVerification": "",
+  "socialImage": "/assets/img/og-image.png"
+}

@@ -1,0 +1,119 @@
+  <section class="page-hero">
+    <div class="shell">
+      <nav class="breadcrumb" aria-label="بریڈ کرمب"><a href="/ur/index.html">ہوم</a><span>/</span><span>سیکیورٹی</span></nav>
+      <p class="eyebrow">سیکیورٹی اور ڈیٹا تحفظ</p>
+      <h1>کیا محفوظ ہے، اور کیا اب بھی آپ پر منحصر ہے۔</h1>
+      <p class="lead">بیاس پلانر ایک مقامی پہلے ایپلیکیشن ہے جس میں تحفظ کی کئی تہیں ہیں۔ یہ صفحہ واقعی نافذ شدہ اقدامات بیان کرتا ہے، بغیر کسی آڈٹ، سرٹیفیکیشن یا ایسی مطلق سیکیورٹی کا دعویٰ جو موجود نہ ہو۔</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="shell">
+      <div class="section-head reveal">
+        <p class="eyebrow">نافذ شدہ تحفظات</p>
+        <h2>وہ تہیں جو ایپ میں موجود ہیں۔</h2>
+      </div>
+      <div class="grid grid-3">
+        <article class="card reveal">
+          <span class="icon-tile"><svg aria-hidden="true"><use href="#i-lock"></use></svg></span>
+          <h3>ایپ لاک</h3>
+          <p>پہلی بار PIN اور پاس ورڈ، دو ریکوری سوالات، اختیاری بایو میٹرک اَن لاک، لازمی لاک اسکرین، حسبِ ضرورت آٹو لاک اور دستی لاک۔</p>
+        </article>
+        <article class="card reveal" style="--delay:60ms">
+          <span class="icon-tile gold"><svg aria-hidden="true"><use href="#i-shield"></use></svg></span>
+          <h3>اسناد کی ہیشنگ</h3>
+          <p>PIN، پاس ورڈ اور ریکوری جوابات نمک والے PBKDF2 hashes کے طور پر محفوظ ہوتے ہیں، سادہ متن میں نہیں۔ ریکوری جوابات ہیش کرنے سے پہلے معمول پر لائے جاتے ہیں تاکہ معمولی فرق آپ کو باہر نہ کر دے۔</p>
+        </article>
+        <article class="card reveal" style="--delay:120ms">
+          <span class="icon-tile"><svg aria-hidden="true"><use href="#i-database"></use></svg></span>
+          <h3>حساس فیلڈز کی انکرپشن</h3>
+          <p>نوٹس، جرنل، یادیں اور شیڈول شدہ پیغامات کا متن Android Keystore میں رکھی کلید سے AES-GCM کے ذریعے انکرپٹ ہوتے ہیں، اس لیے کلید ایپ کے ڈیٹا بیس میں محفوظ نہیں ہوتی۔</p>
+        </article>
+        <article class="card reveal">
+          <span class="icon-tile gold"><svg aria-hidden="true"><use href="#i-cloud"></use></svg></span>
+          <h3>انکرپٹڈ بیک اپ</h3>
+          <p>Drive بیک اپ اپ لوڈ سے پہلے آپ کے بیک اپ پاس ورڈ سے PBKDF2-HMAC-SHA256 (120,000 iterations) اور AES-256-GCM کے ذریعے انکرپٹ ہوتے ہیں۔ پاس ورڈ گوگل یا ڈویلپر کو نہیں بھیجا جاتا۔</p>
+        </article>
+        <article class="card reveal" style="--delay:60ms">
+          <span class="icon-tile"><svg aria-hidden="true"><use href="#i-plug"></use></svg></span>
+          <h3>انٹیگریشن اسناد</h3>
+          <p>آنے والے مقامی API tokens SHA-256 verifiers کے طور پر محفوظ ہوتے ہیں۔ بیرونی secrets، OAuth tokens اور backend device tokens Android Keystore سے انکرپٹ ہوتے ہیں۔ اسناد اجازت کے دائرے میں محدود ہیں۔</p>
+        </article>
+        <article class="card reveal" style="--delay:120ms">
+          <span class="icon-tile"><svg aria-hidden="true"><use href="#i-check"></use></svg></span>
+          <h3>محتاط ڈیفالٹس</h3>
+          <p>اینڈرائیڈ آٹو بیک اپ غیر فعال۔ مقامی API بطور ڈیفالٹ loopback پر۔ بیرونی انٹیگریشن بطور ڈیفالٹ غیر فعال۔ بیرونی کنکشن کے لیے HTTPS لازمی۔ مالیاتی ویجٹس کی رقوم بطور ڈیفالٹ چھپی ہوئی۔</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-tight">
+    <div class="shell">
+      <div class="split">
+        <div class="reveal">
+          <p class="eyebrow">صاف حدود</p>
+          <h2>ان تحفظات کی حدیں۔</h2>
+          <p class="lead">سیکیورٹی پورے ڈیوائس اور اسے استعمال کرنے والوں کی خاصیت ہے، صرف ایپ کی نہیں۔ درج ذیل حدود حقیقی ہیں اور آپ کے استعمال کے طریقے کو متاثر کرنی چاہیے۔</p>
+          <ul class="check-list">
+            <li>ایپ کا کوئی آزاد تیسرے فریق سیکیورٹی آڈٹ یا سرٹیفیکیشن نہیں ہوا۔</li>
+            <li>Room ڈیٹا بیس مجموعی طور پر ایپلیکیشن سطح پر انکرپٹ نہیں؛ یہ اینڈرائیڈ ایپ sandboxing اور ڈیوائس اسٹوریج انکرپشن پر منحصر ہے۔</li>
+            <li>بیک اپ انکرپشن پاس ورڈ شیڈول شدہ بیک اپ کے لیے مقامی رکھا جاتا ہے؛ یہ ایپ اسٹوریج اور ڈیوائس سے محفوظ ہے، Android Keystore سے نہیں۔</li>
+            <li>سمجھوتہ شدہ، rooted یا غیر مقفل ڈیوائس ایپ سطح کے تحفظات کے باوجود ڈیٹا ظاہر کر سکتا ہے۔</li>
+            <li>ڈویلپر بھولا ہوا PIN، پاس ورڈ، ریکوری جواب یا بیک اپ پاس ورڈ بازیافت نہیں کر سکتا۔</li>
+            <li>گوگل اور بیرونی سروسز کی اپنی سیکیورٹی اور دستیابی کی حدیں ہیں۔</li>
+            <li>صارف کے اپنے بیک اینڈ کا آپریٹر وہاں محفوظ ڈیٹا پڑھ سکتا ہے؛ پروٹوکول آپریٹر کے خلاف end-to-end انکرپشن فراہم نہیں کرتا۔</li>
+          </ul>
+        </div>
+        <div class="split-media reveal">
+          <div class="callout rose">
+            <p><strong>کوئی مطلق دعویٰ نہیں۔</strong> کوئی ”unhackable“ ایپ نہیں، ڈیٹا کے ضیاع کے خلاف کوئی ضمانت نہیں، اور یہ دعویٰ نہیں کہ بلڈ پاس کرنا یا code review سیکیورٹی ثابت کرتا ہے۔ اپنے ڈیوائس، بیک اپ اور اسناد کو ایک ہی نظام کا حصہ سمجھیں۔</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="shell">
+      <div class="section-head reveal">
+        <p class="eyebrow">عملی رہنمائی</p>
+        <h2>سادہ عادات جو واقعی مدد کرتی ہیں۔</h2>
+      </div>
+      <div class="grid grid-2">
+        <div class="reveal">
+          <ul class="check-list" style="margin-top:0">
+            <li>مضبوط ڈیوائس لاک رکھیں اور اینڈرائیڈ و Google Play services اپ ڈیٹ رکھیں۔</li>
+            <li>منفرد ایپ پاس ورڈ اور ریکوری جوابات رکھیں جو کہیں اور استعمال نہ ہوں۔</li>
+            <li>بیک اپ انکرپشن پاس ورڈ کسی معتبر پاس ورڈ مینیجر میں رکھیں۔ اسے کھونا بیک اپ کھونا ہے۔</li>
+            <li>بیاس پلانر صرف سرکاری Google Play لسٹنگ سے نصب کریں، آگے بھیجی گئی APK فائلوں سے نہیں۔</li>
+            <li>بیک اپ پر بھروسا کرنے سے پہلے بحالی جانچیں، اور اہم ریکارڈز کی آزاد کاپی رکھیں۔</li>
+            <li>غیر استعمال شدہ API اسناد، webhook secrets اور backend tokens منسوخ کریں۔</li>
+          </ul>
+        </div>
+        <div class="reveal">
+          <ul class="check-list" style="margin-top:0">
+            <li>مقامی API کو TLS اور رسائی کنٹرول کے بغیر غیر قابلِ بھروسا نیٹ ورک پر نہ کھولیں۔</li>
+            <li>مقامی API token ان ایپس یا scripts میں دوبارہ استعمال نہ کریں جن پر آپ بھروسا نہ کریں۔</li>
+            <li>دینی مواد درآمد کرنے سے پہلے URL دیکھیں؛ درآمد آپ کا درج کردہ پتہ طلب کرتی ہے۔</li>
+            <li>سپورٹ پیغامات میں احتیاط کریں: پاس ورڈ، مکمل مالیاتی ریکارڈز یا نجی جرنل اندراجات کبھی نہ بھیجیں۔</li>
+            <li>ڈیوائس بیچنے یا دینے سے پہلے ایپ اسٹوریج صاف کریں اور گوگل سے سائن آؤٹ کریں۔</li>
+            <li>بدسلوکی کا شبہ ہو تو فوراً گوگل رسائی منسوخ کریں اور بیرونی اسناد rotate کریں۔</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-tight">
+    <div class="shell narrow">
+      <div class="reveal">
+        <h2>سیکیورٹی خدشے کی اطلاع</h2>
+        <p>اگر آپ کو کوئی کمزوری ملی ہے تو {{SECURITY_EMAIL_LINK}} پر رابطہ کریں۔ ایپ ورژن، اینڈرائیڈ ورژن، واضح تفصیل اور reproduction steps شامل کریں۔ اصل صارف ڈیٹا، پاس ورڈ یا نجی ریکارڈز شامل نہ کریں۔ عوامی disclosure سے پہلے جانچ کے لیے معقول وقت دیں۔</p>
+        <p>کوئی ادا شدہ bug-bounty پروگرام نہیں اور کوئی رسمی سیکیورٹی سرٹیفیکیشن کا دعویٰ نہیں۔</p>
+      </div>
+      <div class="callout reveal">
+        <p><strong>ڈیٹا تحفظ کے حوالے۔</strong> <a href="/ur/privacy.html">پرائیویسی پالیسی</a> بتاتی ہے کیا محفوظ اور منتقل ہوتا ہے۔ <a href="/ur/data-deletion.html">ڈیٹا حذف کا صفحہ</a> بتاتا ہے اسے کیسے ہٹایا جائے۔ <a href="/ur/google-integrations.html">گوگل انٹیگریشن کا صفحہ</a> عین Google scopes اور ڈیٹا کے بہاؤ کی وضاحت کرتا ہے۔</p>
+      </div>
+    </div>
+  </section>

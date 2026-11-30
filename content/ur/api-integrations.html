@@ -1,0 +1,153 @@
+  <section class="page-hero">
+    <div class="shell">
+      <nav class="breadcrumb" aria-label="بریڈ کرمب"><a href="/ur/index.html">ہوم</a><span>/</span><span>اے پی آئی انٹیگریشن</span></nav>
+      <p class="eyebrow">اختیاری · بطور ڈیفالٹ غیر فعال</p>
+      <h1>اپنا سافٹ ویئر جوڑیں۔ اپنا انفراسٹرکچر رکھیں۔</h1>
+      <p class="lead">بیاس پلانر میں آٹومیشن، مقامی ڈیسک ٹاپ رسائی اور صارف کے اپنے بیک اینڈ کے لیے اختیاری انٹیگریشن نظام شامل ہے۔ یہ کسی ڈویلپر کلاؤڈ کو کال نہیں کرتا، میزبان API فراہم نہیں کرتا، اور آپ کے فعال کرنے تک غیر فعال رہتا ہے۔</p>
+      <div class="chip-row">
+        <span class="chip">بطور ڈیفالٹ بند</span>
+        <span class="chip">loopback مقامی API</span>
+        <span class="chip">اپنا بیک اینڈ لائیں</span>
+        <span class="chip">ڈویلپر سرور نہیں</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="shell">
+      <div class="section-head reveal">
+        <p class="eyebrow">تین کنکشن طریقے</p>
+        <h2>مقامی، خود میزبان، یا باہر کی طرف۔</h2>
+        <p class="lead">یہ طریقے آزاد ہیں۔ ایک فعال کرنے سے دوسرا فعال نہیں ہوتا، اور عام پلانر استعمال، ویجٹس، وال پیپر، بیک اپ اور انٹرفیس پروفائلز ان میں سے کسی پر منحصر نہیں۔</p>
+      </div>
+      <div class="table-wrap reveal">
+        <table>
+          <thead><tr><th>طریقہ</th><th>ٹرانسپورٹ</th><th>میزبانی</th><th>ڈیفالٹ</th></tr></thead>
+          <tbody>
+            <tr><td>مقامی API</td><td><code>127.0.0.1</code> پر HTTP؛ LAN رسائی کے لیے اختیاری صارف فراہم TLS سرٹیفکیٹ</td><td>کوئی نہیں؛ جب تک آپ سیشن فعال رکھیں ایک foreground سروس</td><td>بند</td></tr>
+            <tr><td>صارف کا اپنا بیک اینڈ</td><td>HTTPS، یا setup کے دوران مقامی/نجی HTTP</td><td>آپ خود تعینات اور ادا کرتے ہیں، فراہم کردہ reference implementation سے</td><td>بند</td></tr>
+            <tr><td>بیرونی REST</td><td>HTTPS؛ testing کے لیے مقامی/نجی HTTP کی اجازت</td><td>آپ کا منتخب کردہ بیرونی API</td><td>بند</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="grid grid-3">
+        <article class="card reveal">
+          <span class="icon-tile"><svg aria-hidden="true"><use href="#i-terminal"></use></svg></span>
+          <h3>مقامی API</h3>
+          <p>ٹاسکس، اخراجات، عادات، کاؤنٹ ڈاؤن، لیجر، خپہ، نوٹ میٹاڈیٹا اور دینی لائبریری کے لیے محدود REST API۔ بطور ڈیفالٹ loopback پر بندھتا ہے اور جان بوجھ کر LAN پر سادہ متن میں نہیں کھولا جاتا۔</p>
+        </article>
+        <article class="card reveal" style="--delay:60ms">
+          <span class="icon-tile gold"><svg aria-hidden="true"><use href="#i-database"></use></svg></span>
+          <h3>صارف کا اپنا بیک اینڈ</h3>
+          <p>ایک بار کے pairing کوڈ اور فی ڈیوائس bearer token کے ساتھ pairing پروٹوکول، ٹاسکس، اخراجات اور کاؤنٹ ڈاؤن کے دستی یا وقتی push/pull کی سہولت۔ reference بیک اینڈ بناوٹی طور پر single-tenant ہے۔</p>
+        </article>
+        <article class="card reveal" style="--delay:120ms">
+          <span class="icon-tile"><svg aria-hidden="true"><use href="#i-plug"></use></svg></span>
+          <h3>بیرونی کنکشنز</h3>
+          <p>عام REST/JSON کنکشنز: bearer، API key، basic auth، OAuth 2.0 Authorization Code + PKCE، یا واضح no-auth؛ JSON body templates؛ ٹاسکس اور اخراجات کے لیے اختیاری خودکار ترسیل۔</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-tight">
+    <div class="shell">
+      <div class="split">
+        <div class="reveal">
+          <p class="eyebrow">اسناد اور اجازتیں</p>
+          <h2>بطور ڈیفالٹ محدود۔ ڈیزائن سے منسوخ پذیر۔</h2>
+          <p class="lead">مقامی API اسناد بغیر کسی اجازت کے شروع ہوتی ہیں، اور انٹرفیس کم از کم ایک منتخب کرنے کی شرط رکھتا ہے۔ خام token صرف ایک بار دکھایا جاتا ہے؛ ڈیوائس صرف SHA-256 verifier اور fingerprint رکھتی ہے۔</p>
+          <div class="table-wrap" style="min-width:0">
+            <table style="min-width:0">
+              <thead><tr><th>اجازت</th><th>رسائی</th></tr></thead>
+              <tbody>
+                <tr><td><code>tasks:read</code>, <code>tasks:create</code>, <code>tasks:update</code>, <code>tasks:delete</code></td><td>ٹاسکس</td></tr>
+                <tr><td><code>expenses:read</code>, <code>expenses:create</code>, <code>expenses:update</code>, <code>expenses:delete</code></td><td>روزانہ اخراجات</td></tr>
+                <tr><td><code>habits:read</code>, <code>countdowns:read</code>, <code>countdowns:create</code></td><td>پڑھنا اور محدود تخلیق</td></tr>
+                <tr><td><code>ledger:read</code>, <code>khapa:read</code></td><td>مالیاتی خلاصے، صرف پڑھنے کے لیے</td></tr>
+                <tr><td><code>notes:read</code></td><td>صرف نوٹ میٹاڈیٹا؛ انکرپٹڈ متن کبھی واپس نہیں ہوتا</td></tr>
+                <tr><td><code>religious_library:read</code></td><td>دینی لائبریری، صرف پڑھنے کے لیے</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="card-note" style="font-size:0.8rem">لکھنے کے لیے <code>Idempotency-Key</code> header لازمی ہے۔ اسی credential، method، path اور key کے ساتھ دہرائی گئی درخواست محفوظ جواب واپس کرتی ہے، عمل دوبارہ نہیں کرتی۔</p>
+        </div>
+        <div class="split-media reveal">
+          <div class="card">
+            <h3>سیکیورٹی کی حدود</h3>
+            <ul class="check-list" style="margin-top:0.8rem">
+              <li>مقامی API بطور ڈیفالٹ صرف <code>127.0.0.1</code> پر بندھتا ہے۔</li>
+              <li>اختیاری LAN موڈ کے لیے صارف کا فراہم کردہ PKCS#12 سرٹیفکیٹ اور کلید درکار ہے؛ منصوبہ کوئی certificate authority نہیں چلاتا۔</li>
+              <li>بیرونی منزلوں کے لیے HTTPS لازمی ہے؛ سادہ HTTP صرف loopback اور نجی hosts تک محدود۔</li>
+              <li>OAuth tokens، webhook secrets اور backend device tokens Android Keystore AES-GCM سے انکرپٹ ہوتے ہیں۔</li>
+              <li>آنے والے API tokens صرف hashes کے طور پر محفوظ ہوتے ہیں، خام شکل میں نہیں۔</li>
+              <li>بیک اپ میں غیر خفیہ انٹیگریشن ترتیبات شامل ہوتی ہیں، مگر tokens، hashes، secrets یا recovery credentials کبھی نہیں۔</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="shell">
+      <div class="section-head reveal">
+        <p class="eyebrow">بیرونی webhooks</p>
+        <h2>دستخط شدہ، محدود اور قطار میں۔</h2>
+        <p class="lead">اگر آپ webhook ترتیب دیں تو بیاس پلانر منتخب ایونٹس کے لیے محدود JSON payload بھیج سکتا ہے۔ ترسیل retries اور دستی flush کے ساتھ محدود WorkManager job سے چلتی ہے۔</p>
+      </div>
+      <div class="grid grid-4">
+        <article class="card reveal"><h3>ایونٹس</h3><p><code>task.created</code>، <code>task.updated</code>، <code>task.completed</code>، <code>expense.created</code>، <code>expense.updated</code>، <code>countdown.created</code> اور <code>integration.ping</code>۔</p></article>
+        <article class="card reveal" style="--delay:60ms"><h3>دستخط</h3><p><code>Biyas-Signature: sha256=&lt;HMAC-SHA256(secret, timestamp + "." + body)&gt;</code>، ساتھ <code>Biyas-Event</code> اور <code>Biyas-Timestamp</code> headers۔</p></article>
+        <article class="card reveal" style="--delay:120ms"><h3>Payload</h3><p>صرف متاثرہ ریکارڈ، آپ کے منتخب کردہ fields تک محدود۔ اگر کوئی field منتخب نہ ہو تو مکمل معاون ریکارڈ شامل ہوتا ہے، correlation کے لیے ID برقرار رہتی ہے۔</p></article>
+        <article class="card reveal" style="--delay:180ms"><h3>ٹرانسپورٹ</h3><p>بیرونی منزلوں کے لیے HTTPS لازمی؛ مقامی testing کے لیے مقامی/نجی HTTP کی اجازت۔ credentials کے ساتھ redirects کی پیروی نہیں کی جاتی۔</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-tight">
+    <div class="shell">
+      <div class="section-head reveal">
+        <p class="eyebrow">ڈویلپر کیا فراہم نہیں کرتا</p>
+        <h2>کوئی میزبان سروس نہیں۔ کوئی آفاقی مطابقت نہیں۔</h2>
+      </div>
+      <div class="grid grid-2">
+        <div class="reveal">
+          <ul class="check-list" style="margin-top:0">
+            <li>ڈویلپر کا کوئی relay، کلاؤڈ ڈیٹا بیس، queue یا API gateway نہیں۔</li>
+            <li>کوئی ادا شدہ انٹیگریشن سبسکرپشن اور ڈویلپر کی مالی اعانت سے میزبانی نہیں۔</li>
+            <li>GraphQL، XML-RPC، JSON-RPC یا proprietary protocols کے لیے provider-specific SDKs نہیں۔</li>
+            <li>ایپ میں confidential OAuth client flows نہیں؛ صرف public-client PKCE۔</li>
+            <li>خودکار response-to-planner import mapping نہیں؛ response paths صرف diagnostics کے لیے۔</li>
+          </ul>
+        </div>
+        <div class="reveal">
+          <div class="callout">
+            <p><strong>آپ کا انفراسٹرکچر، آپ کی ذمہ داری۔</strong> اگر آپ بیرونی سافٹ ویئر جوڑیں یا reference بیک اینڈ تعینات کریں تو اس کی میزبانی، لاگت، TLS، رسائی کنٹرول، بیک اپ اور تعمیل آپ کی ذمہ داری ہے۔ بیک اینڈ آپریٹر وہاں محفوظ ڈیٹا پڑھ سکتا ہے؛ پروٹوکول آپریٹر کے خلاف end-to-end انکرپشن کا وعدہ نہیں کرتا۔</p>
+          </div>
+          <div class="callout rose">
+            <p><strong>ہر سروس نہیں جڑے گی۔</strong> بیاس پلانر متعین REST/JSON پروٹوکول بولتا ہے۔ جو سروسز proprietary SDK یا confidential server-side OAuth exchange چاہیں ان کے لیے صارف کا اپنا adapter درکار ہوگا۔ آفاقی مطابقت کا دعویٰ نہیں۔</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="shell narrow">
+      <div class="reveal">
+        <p class="eyebrow">منسوخی</p>
+        <h2>بند کریں، پھر secret بدلیں۔</h2>
+        <p>انٹیگریشن غیر فعال کرنا نئی کارروائی روکتا ہے مگر بیرونی سروس کو پہلے بھیجا گیا ڈیٹا حذف نہیں کرتا۔ کنکشن مکمل ختم کرنے کے لیے:</p>
+        <ol>
+          <li><strong>Settings → API &amp; Integrations</strong> میں credential یا connection غیر فعال یا حذف کریں۔</li>
+          <li>بیرونی provider کے dashboard میں متعلقہ token منسوخ کریں۔</li>
+          <li>بیک اینڈ کا external API key اور device tokens ہٹائیں یا rotate کریں۔</li>
+          <li>جو ڈیٹا آپ اس بیرونی نظام پر نہیں رکھنا چاہتے، اسے اس کے اپنے کنٹرولز سے حذف کریں۔</li>
+        </ol>
+        <p>مقامی API سیشن مستقل notification سے روکا جا سکتا ہے۔ LAN سیشن کا سرٹیفکیٹ اور پاس ورڈ مقامی اور انکرپٹ رہتے ہیں۔</p>
+        <p class="reveal"><a class="hairline-link" href="/ur/security.html">سیکیورٹی اور ڈیٹا تحفظ
+          <svg class="arrow" aria-hidden="true"><use href="#i-arrow"></use></svg></a></p>
+      </div>
+    </div>
+  </section>

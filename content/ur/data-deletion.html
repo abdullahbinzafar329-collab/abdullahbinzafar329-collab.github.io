@@ -1,0 +1,114 @@
+  <section class="page-hero">
+    <div class="shell">
+      <nav class="breadcrumb" aria-label="بریڈ کرمب"><a href="/ur/index.html">ہوم</a><span>/</span><span>ڈیٹا حذف</span></nav>
+      <p class="eyebrow">کنٹرول · حذف · منسوخی</p>
+      <h1>اپنا ڈیٹا حذف کریں، اور جانیں کہ اس کا مطلب کیا ہے۔</h1>
+      <p class="lead">بیاس پلانر آپ کے فعال کردہ اختیارات کے مطابق ڈیٹا کئی مختلف جگہوں پر رکھتا ہے۔ یہ صفحہ مقامی ریکارڈز، مقامی بیک اپ، Google Drive فائلوں، Google Calendar ایونٹس اور بیرونی انٹیگریشن کو الگ کرتا ہے، کیونکہ ایک کو حذف کرنے سے باقی خودبخود حذف نہیں ہوتے۔</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="shell">
+      <div class="table-wrap reveal">
+        <table>
+          <thead><tr><th>ڈیٹا</th><th>کہاں رہتا ہے</th><th>کیسے حذف کریں</th><th>کس پر اثر نہیں</th></tr></thead>
+          <tbody>
+            <tr><td>پلانر ریکارڈز</td><td>آپ کے ڈیوائس پر ایپ کی نجی Room ڈیٹا بیس</td><td>متعلقہ ماڈیول میں آئٹم حذف کریں، یا ایپ اسٹوریج صاف کریں</td><td>پہلے بنائے گئے Google Calendar ایونٹس یا Drive بیک اپ</td></tr>
+            <tr><td>نوٹس، جرنل، یادیں، پیغامات</td><td>انکرپٹڈ مقامی ڈیٹا بیس فیلڈز</td><td>ایپ میں آئٹم حذف کریں، یا ایپ اسٹوریج صاف کریں</td><td>اسی طرح اوپر</td></tr>
+            <tr><td>مقامی بیک اپ</td><td>ایپ کی نجی اسٹوریج</td><td>ایپ اسٹوریج صاف کریں یا ایپ uninstall کریں</td><td>کلاؤڈ بیک اپ اور کیلنڈر ایونٹس</td></tr>
+            <tr><td>Google Drive بیک اپ</td><td>آپ کی Google Drive کا <code>appDataFolder</code></td><td>خودکار برقراری تین رکھتی ہے؛ نیچے حد دیکھیں</td><td>مقامی ریکارڈز اور کیلنڈر ایونٹس</td></tr>
+            <tr><td>Google Calendar ایونٹس</td><td>آپ کا Google Calendar</td><td>Google Calendar میں ایونٹ یا “Biyas Planner” کیلنڈر حذف کریں</td><td>مقامی ریکارڈز اور Drive بیک اپ</td></tr>
+            <tr><td>گوگل کی اجازت</td><td>آپ کا Google Account</td><td><a href="https://myaccount.google.com/connections" target="_blank">Google Account connections</a> پر منسوخ کریں</td><td>موجودہ ایونٹس یا بیک اپ فائلیں حذف نہیں ہوتیں</td></tr>
+            <tr><td>API اسناد</td><td>ایپ کی نجی مقامی اسٹوریج</td><td>Settings → API &amp; Integrations میں credential حذف یا غیر فعال کریں</td><td>پہلے سے بیرونی سروس کو بھیجا گیا ڈیٹا</td></tr>
+            <tr><td>بیرونی انٹیگریشن ڈیٹا</td><td>آپ کی ترتیب کردہ سروس یا بیک اینڈ</td><td>اس سروس کے کنٹرولز استعمال کریں؛ اس کی keys rotate کریں</td><td>مقامی پلانر ریکارڈز</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="grid grid-2" style="margin-top:2rem">
+        <div class="reveal">
+          <h2>ایپ کے اندر ریکارڈز حذف کریں</h2>
+          <p>زیادہ تر ماڈیول انفرادی ریکارڈ حذف کرنے کا عمل دیتے ہیں: ٹاسکس اور ذیلی ٹاسکس، الارم، یاد دہانیاں، شیڈول شدہ پیغامات، عادات، نوٹس، یادیں، کاؤنٹ ڈاؤن، روزانہ اخراجات، لیجر کھاتے و اندراجات، خپہ بجٹ و اخراجات، مالیاتی رپورٹس، قرآن دستاویزات و بک مارکس، فوکس سیشنز، موڈ اندراجات اور درآمد شدہ دینی مواد۔</p>
+          <p>ریکارڈ حذف کرنے سے وہ مقامی ڈیٹا بیس سے ہٹ جاتا ہے۔ اگر وہ Google Calendar میں ایکسپورٹ ہوا تھا تو بعد کے کیلنڈر sync میں mapping ہٹ جاتی ہے۔ Google ایونٹ اس sync تک یا Google Calendar میں حذف کرنے تک باقی رہ سکتا ہے۔</p>
+        </div>
+        <div class="reveal">
+          <h2>تمام مقامی ڈیٹا ہٹائیں</h2>
+          <p>اینڈرائیڈ پر <strong>Settings → Apps → Biyas Planner → Storage → Clear storage</strong> کھولیں۔ اس سے ایپ کا نجی ڈیٹا بیس، ترجیحات، مقامی بیک اپ اور انٹیگریشن ترتیبات ہٹ جاتی ہیں۔ ایپ uninstall کرنے سے بھی وہی ایپ نجی ڈیٹا ہٹتا ہے۔</p>
+          <p><strong>یہ ناقابلِ واپسی ہے</strong> جب تک آپ کے پاس قابلِ استعمال بیک اپ نہ ہو۔ یہ Google Drive فائلیں، Google Calendar ایونٹس یا کسی بیرونی سروس کا ڈیٹا حذف نہیں کرتا۔</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-tight">
+    <div class="shell">
+      <div class="split">
+        <div class="reveal">
+          <p class="eyebrow">گوگل ڈرائیو</p>
+          <h2>آپ کی اپنی ڈرائیو میں انکرپٹڈ بیک اپ۔</h2>
+          <p>بیاس پلانر اپنے نجی Drive app-data فولڈر میں زیادہ سے زیادہ تین انکرپٹڈ بیک اپ رکھتا ہے۔ ہر کامیاب اپ لوڈ کے بعد یہ اپنی بیک اپ فائلیں فہرست کر کے پرانی خودبخود حذف کرتا ہے۔ فائلیں عام Drive انٹرفیس میں نظر نہیں آتیں۔</p>
+          <p><strong>موجودہ حد:</strong> ایپ ابھی ایک الگ کلاؤڈ بیک اپ فوری طور پر حذف کرنے کا کنٹرول فراہم نہیں کرتی۔ گوگل اکاؤنٹ منقطع یا اجازت منسوخ کرنا آگے کی رسائی روکتا ہے مگر پہلے سے موجود فائلیں حذف نہیں کرتا۔ ڈویلپر آپ کے Drive app-data فولڈر تک رسائی نہیں رکھتا، اس لیے یہ فائلیں آپ کی طرف سے حذف نہیں کر سکتا۔</p>
+          <p>یہ حد ایپلیکیشن سطح کے release-readiness آئٹم کے طور پر درج ہے۔ یہ ایپ میں صرف ڈویلپر کی واضح منظوری اور نئی ریلیز کے ساتھ درست کی جائے گی؛ یہ ویب سائٹ اسے پہلے سے دستیاب نہیں کہتی۔</p>
+        </div>
+        <div class="split-media reveal">
+          <div class="callout rose">
+            <p><strong>آج آپ کیا کر سکتے ہیں۔</strong> صرف ضرورت پر بیک اپ بنا کر، بیک اپ پاس ورڈ محفوظ رکھ کر، اور خودکار بیک اپ نہ چاہنے پر ڈرائیو منقطع کر کے نمائش کم کریں۔ ایپ کی برقراری کی شرط محفوظ بیک اپ کو تین تک محدود رکھتی ہے۔ اگر آپ کلاؤڈ بیک اپ فوری طور پر ہٹانا چاہتے ہیں تو اس ویب سائٹ یا ڈویلپر پر بھروسا نہ کریں؛ ایپ میں ابھی یہ کنٹرول موجود نہیں۔</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="shell">
+      <div class="section-head reveal">
+        <p class="eyebrow">گوگل کیلنڈر</p>
+        <h2>گوگل میں کاپی حذف کرنا۔</h2>
+        <p class="lead">کیلنڈر ایکسپورٹ ایک مخصوص “Biyas Planner” کیلنڈر بناتا ہے۔ آپ اپنے پلانر ریکارڈز کو چھیڑے بغیر ایکسپورٹ شدہ ڈیٹا ہٹا سکتے ہیں۔</p>
+      </div>
+      <div class="grid grid-3">
+        <article class="card reveal"><h3>ایک ایونٹ</h3><p>Google Calendar میں ایونٹ حذف کریں۔ اگر پلانر ریکارڈ موجود رہے اور کیلنڈر sync فعال ہو تو بعد کا Biyas Planner sync اسے دوبارہ بنا سکتا ہے۔</p></article>
+        <article class="card reveal" style="--delay:60ms"><h3>پورا کیلنڈر</h3><p>Google Calendar میں “Biyas Planner” کیلنڈر ہٹائیں۔ اس سے اس مخصوص کیلنڈر کے تمام ایونٹس ہٹ جاتے ہیں۔ پلانر ریکارڈز ڈیوائس پر باقی رہتے ہیں۔</p></article>
+        <article class="card reveal" style="--delay:120ms"><h3>آگے sync بند کریں</h3><p>خودکار sync بند کریں، یا ایپ میں گوگل اکاؤنٹ منقطع کریں۔ موجودہ Google ایونٹس Google Calendar میں حذف کرنے تک باقی رہتے ہیں۔</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-tight">
+    <div class="shell">
+      <div class="split reverse">
+        <div class="split-media reveal">
+          <div class="card">
+            <h3>ڈویلپر کا کوئی اکاؤنٹ نہیں</h3>
+            <p>بیاس پلانر کسی ڈویلپر سرور پر صارف نام، پاس ورڈ، profile یا اکاؤنٹ نہیں بناتا۔ مرکزی اکاؤنٹ حذف کرنے کا کوئی portal نہیں کیونکہ ڈویلپر اکاؤنٹ اور ڈویلپر کے پاس ڈیٹا کی کاپی ہی نہیں۔</p>
+            <p>Google Play کا account-deletion تقاضا ان ایپس پر لاگو ہوتا ہے جو صارف کو اکاؤنٹ بنانے دیتی ہیں۔ یہاں ڈویلپر اکاؤنٹ کی شکل میں لاگو نہیں، مگر ایپ کو درست in-app deletion کنٹرولز اور disclosure پھر بھی درکار ہیں۔ Google Drive بیک اپ حذف کرنے کی موجودہ کمی اوپر بیان کی گئی ہے، چھپائی نہیں گئی۔</p>
+          </div>
+        </div>
+        <div class="reveal">
+          <p class="eyebrow">رسائی منسوخی</p>
+          <h2>رسائی منسوخ کریں، secrets بدلیں۔</h2>
+          <ul class="check-list">
+            <li><strong>گوگل:</strong> <a href="https://myaccount.google.com/connections" target="_blank">Google Account connections</a> پر Biyas Planner ہٹائیں۔</li>
+            <li><strong>مقامی API:</strong> Settings → API &amp; Integrations میں credential حذف کریں اور فعال سیشن روکیں۔</li>
+            <li><strong>بیرونی OAuth:</strong> ایپ میں connection کے tokens صاف کریں اور provider پر token منسوخ کریں۔</li>
+            <li><strong>Webhooks:</strong> webhook حذف کریں اور اس کا signing secret rotate کریں۔</li>
+            <li><strong>صارف کا بیک اینڈ:</strong> بیک اینڈ سے device token منسوخ کریں اور external API key rotate کریں۔</li>
+            <li><strong>LAN سرٹیفکیٹ:</strong> ایپ سے درآمد شدہ PKCS#12 مواد ہٹائیں۔</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="shell narrow">
+      <div class="reveal">
+        <h2>مدد کی درخواست</h2>
+        <p>چونکہ ڈویلپر آپ کے مقامی ڈیٹا بیس یا گوگل اکاؤنٹ تک رسائی نہیں رکھتا، دور سے حذف کی درخواست پوری نہیں کی جا سکتی۔ اگر آپ کو سمجھنا ہو کہ کون سا عمل کون سا ڈیٹا ہٹاتا ہے تو {{PRIVACY_EMAIL_LINK}} یا <a href="/ur/support.html">سپورٹ صفحے</a> سے رابطہ کریں، بغیر پاس ورڈ، مکمل مالیاتی ریکارڈز یا نجی جرنل مواد بھیجے۔</p>
+        <p>صارف کے اپنے بیک اینڈ یا بیرونی سروس کے ڈیٹا کے لیے اس آپریٹر سے براہِ راست رابطہ کریں۔ گوگل ڈیٹا کے لیے گوگل کے کنٹرولز یا Google Calendar انٹرفیس استعمال کریں۔</p>
+      </div>
+      <div class="callout rose reveal">
+        <p><strong>Uninstall کرنا آفاقی حذف نہیں۔</strong> Uninstall ایپ کا نجی مقامی ڈیٹا ہٹاتا ہے۔ یہ Google Drive بیک اپ، Google Calendar ایونٹس یا بیرونی انٹیگریشن کو بھیجا گیا ڈیٹا حذف نہیں کرتا۔ ان کے لیے اوپر دیے گئے الگ اقدامات درکار ہیں۔</p>
+      </div>
+    </div>
+  </section>

@@ -1,0 +1,173 @@
+  <section class="page-hero">
+    <div class="shell">
+      <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/index.html">Home</a><span>/</span><span>Google integrations</span></nav>
+      <p class="eyebrow">Google account access · Optional</p>
+      <h1>Google access, explained without ambiguity.</h1>
+      <p class="lead">Biyas Planner can connect to a Google account for two specific jobs: keeping a copy of selected plans in Google Calendar, and storing password-encrypted backups in your own Google Drive. Neither is required for the planner to work.</p>
+      <div class="chip-row">
+        <span class="chip">Optional</span>
+        <span class="chip">Separate from the app lock</span>
+        <span class="chip">No developer access</span>
+        <span class="chip">Revocable at any time</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="shell">
+      <div class="callout rose reveal">
+        <p><strong>Verification status.</strong> Biyas Planner has not yet completed Google OAuth verification. Until Google approves the application, a user may see the standard “Google hasn’t verified this app” warning during authorization. This website does not hide, bypass or imitate that screen. Verification is a separate Google review process; completing this website does not complete that review.</p>
+      </div>
+
+      <div class="section-head reveal" style="margin-top:2.4rem">
+        <p class="eyebrow">The exact request</p>
+        <h2>Three pieces of access, with distinct purposes.</h2>
+        <p class="lead">The Android source requests the scopes below. The table separates the exact API scopes from the basic Google Sign-In email access used to show which account is connected.</p>
+      </div>
+
+      <div class="table-wrap reveal">
+        <table>
+          <thead><tr><th>Access</th><th>Exact identifier</th><th>Google service</th><th>Classification</th><th>Used for</th></tr></thead>
+          <tbody>
+            <tr>
+              <td>Calendar</td>
+              <td><code>https://www.googleapis.com/auth/calendar</code></td>
+              <td>Google Calendar API v3</td>
+              <td>Sensitive</td>
+              <td>Create and maintain a dedicated “Biyas Planner” calendar and write selected planner events into it.</td>
+            </tr>
+            <tr>
+              <td>Drive app data</td>
+              <td><code>https://www.googleapis.com/auth/drive.appdata</code></td>
+              <td>Google Drive API v3</td>
+              <td>Non-sensitive</td>
+              <td>Upload, list, download and prune encrypted backup files in the app’s private <code>appDataFolder</code>.</td>
+            </tr>
+            <tr>
+              <td>Sign-in email</td>
+              <td><code>email</code> via Google Sign-In <code>requestEmail()</code></td>
+              <td>Google Sign-In</td>
+              <td>Non-sensitive</td>
+              <td>Display the connected account and associate calendar mappings with that account. No Gmail, Contacts or profile-photo scope is requested.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="reveal" style="font-size:0.8rem;color:var(--muted-2)">Scope classifications were checked against Google’s published Drive and Calendar scope documentation and OAuth verification guidance on 30 November 2026. Google may reclassify scopes; the verification package records the same date.</p>
+
+      <div class="grid grid-2" style="margin-top:2rem">
+        <div class="card reveal">
+          <span class="icon-tile"><svg aria-hidden="true"><use href="#i-lock"></use></svg></span>
+          <h3>Google is not the app lock</h3>
+          <p>Biyas Planner’s PIN, password, recovery questions and optional biometric unlock are local security controls. Connecting Google does not replace them, and signing out of Google does not unlock or erase the planner.</p>
+        </div>
+        <div class="card reveal" style="--delay:60ms">
+          <span class="icon-tile gold"><svg aria-hidden="true"><use href="#i-check"></use></svg></span>
+          <h3>No Google account? The planner still works</h3>
+          <p>Dashboard, calendar, tasks, habits, alarms, finances, Quran tools, widgets, themes and local backups work without any Google authorization. The app does not require a Google login to start.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-tight">
+    <div class="shell">
+      <div class="split">
+        <div class="reveal">
+          <p class="eyebrow">Google Calendar</p>
+          <h2>A one-way copy of selected plans.</h2>
+          <p class="lead">Calendar synchronization is an export, not a two-way mirror. Biyas Planner creates or finds a calendar named “Biyas Planner”, writes selected planner records into it, and keeps a local mapping so later edits update the same Google event.</p>
+          <ul class="check-list">
+            <li>Events are <strong>created, updated and deleted</strong> in Google Calendar from corresponding planner records.</li>
+            <li>The app reads your calendar list’s summary and access role only to locate or create its dedicated calendar. It does not import Google Calendar events into the planner.</li>
+            <li>Event title, detail, start time, end time and the device’s time zone are sent to Google.</li>
+            <li>Manual sync is available; automatic sync is optional and runs at most hourly through Android WorkManager while enabled.</li>
+            <li>Synchronized categories can be switched on or off: alarms, reminders, scheduled messages, tasks, countdowns and habits.</li>
+          </ul>
+        </div>
+        <div class="split-media reveal">
+          <div class="card">
+            <h3>Where the data lives</h3>
+            <p>Google events live in your Google Calendar account. Biyas Planner keeps a small local mapping table (account email, calendar ID, event ID, status and timestamps) so it can update the correct event.</p>
+            <p>Access tokens are obtained when a sync is needed through Google Play services. Biyas Planner does not write the Google access token into its own database or preferences.</p>
+            <p class="card-note">If you delete a planner record and run a sync, the mapped Google event is deleted. Disabling auto-sync stops future runs but does not delete events that already exist.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="shell">
+      <div class="split reverse">
+        <div class="split-media reveal">
+          <div class="card">
+            <h3>Where the data lives</h3>
+            <p>Backups are stored in the hidden <code>appDataFolder</code> that Google Drive reserves for this application. Biyas Planner cannot browse or read your other Drive files, and other apps cannot see these backup files through Drive.</p>
+            <p>The app keeps at most three uploaded backups: after a successful upload it lists the app’s backup files and deletes older ones. The backup password is kept locally on the device so scheduled backups can run; it is not sent to Google or to the developer.</p>
+            <p class="card-note">A per-backup delete control is not currently exposed in the app. That limitation is recorded in the data-deletion guidance and the Play readiness report rather than being described as already available.</p>
+          </div>
+        </div>
+        <div class="reveal">
+          <p class="eyebrow">Google Drive</p>
+          <h2>An encrypted backup, in your own storage.</h2>
+          <p class="lead">Drive is used only when you connect it and choose to back up. Biyas Planner exports its records into a JSON snapshot, encrypts the snapshot with a password you set, and uploads the encrypted envelope to the app’s private Drive folder.</p>
+          <ul class="check-list">
+            <li>The backup password is separate from your Google password and your app password. Forgetting it makes existing backups unrecoverable.</li>
+            <li>Encryption uses PBKDF2-HMAC-SHA256 key derivation (120,000 iterations) and AES-256-GCM authenticated encryption.</li>
+            <li>Restoration lists only files created by Biyas Planner, downloads the selected envelope, asks for the password and imports the snapshot.</li>
+            <li>Automatic backup is optional: daily, weekly, monthly or every six months, subject to Android WorkManager scheduling.</li>
+            <li>There is no developer-operated backup server and no developer copy of your Drive files.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-tight">
+    <div class="shell">
+      <div class="section-head reveal">
+        <p class="eyebrow">Your control</p>
+        <h2>Disconnect, revoke, delete — separately.</h2>
+        <p class="lead">Disconnecting an account, revoking Google’s authorization and deleting existing data are three different actions. Biyas Planner tries to make that distinction visible rather than implying that one action does everything.</p>
+      </div>
+      <div class="grid grid-3">
+        <article class="card reveal">
+          <h3>Disconnect in the app</h3>
+          <p>“Disconnect Account” clears the locally stored Google account and backup settings, stops scheduled cloud backup and stops using the calendar account. Existing Drive files and Google Calendar events are preserved.</p>
+        </article>
+        <article class="card reveal" style="--delay:60ms">
+          <h3>Revoke Google access</h3>
+          <p>Open <a href="https://myaccount.google.com/connections" target="_blank">Google Account connections</a> and remove Biyas Planner. This stops future authorization. It does not by itself delete plan data in the app, calendar events already written to Google, or backup files already in Drive.</p>
+        </article>
+        <article class="card reveal" style="--delay:120ms">
+          <h3>Delete the data</h3>
+          <p>Delete planner records in the app, delete synced events in Google Calendar, and clear local app storage to remove the local database. See <a href="/data-deletion.html">Data Deletion &amp; Access Revocation</a> for the supported steps and the current cloud-backup limitation.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="shell narrow">
+      <div class="reveal">
+        <p class="eyebrow">Google API Services User Data Policy</p>
+        <h2>Limited Use</h2>
+        <p><strong>Biyas Planner’s use and transfer to any other app of information received from Google APIs will adhere to the <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank">Google API Services User Data Policy</a>, including the Limited Use requirements.</strong></p>
+        <p>In practice, Google user data in Biyas Planner is used only to provide the two user-facing features described above. It is not sold, used for advertising, used to build unrelated profiles, or transferred to the app’s optional external API integrations merely because those integrations are enabled. The app has no advertising or analytics SDK.</p>
+        <p>Calendar data is written to Google Calendar; the app does not read other calendars back into the planner. Drive backups are encrypted before upload and are not read by the developer. No human reads Google user data except where the user explicitly does so in the app, where required for security, or where required by law.</p>
+        <p>Requests to delete local data, calendar events and Drive files are handled through the mechanisms on the <a href="/data-deletion.html">data deletion page</a>. The developer cannot access a user’s Google Drive app-data folder or Google Calendar and therefore cannot perform remote deletion on the user’s behalf.</p>
+      </div>
+
+      <div class="callout reveal">
+        <p><strong>Scope note.</strong> The Calendar API scope <code>auth/calendar</code> is broad. Biyas Planner uses it only to locate or create its dedicated calendar and manage events inside it; it does not display or import your other calendars. The verification package includes a scope-minimization review, including the possibility of a narrower Calendar scope in a future application update. This website does not change the Android application’s scopes.</p>
+      </div>
+
+      <div class="callout rose reveal">
+        <p><strong>Onward transfer.</strong> Google-derived calendar data is not automatically forwarded to the optional external API integrations. Those integrations are configured separately for tasks, expenses and countdowns. If a future application change were to use Google data differently, this policy and the in-app disclosure would need to be updated and consent obtained before that use.</p>
+      </div>
+
+      <p class="reveal"><a class="hairline-link" href="/privacy.html">Read the full Privacy Policy
+        <svg class="arrow" aria-hidden="true"><use href="#i-arrow"></use></svg></a></p>
+    </div>
+  </section>

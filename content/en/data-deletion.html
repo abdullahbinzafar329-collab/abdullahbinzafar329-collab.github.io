@@ -1,0 +1,114 @@
+  <section class="page-hero">
+    <div class="shell">
+      <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/index.html">Home</a><span>/</span><span>Data deletion</span></nav>
+      <p class="eyebrow">Control · Deletion · Revocation</p>
+      <h1>Delete your data, and know exactly what that means.</h1>
+      <p class="lead">Biyas Planner stores data in several different places depending on what you enabled. This page separates local records, local backups, Google Drive files, Google Calendar events and external integrations, because deleting one does not automatically delete the others.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="shell">
+      <div class="table-wrap reveal">
+        <table>
+          <thead><tr><th>Data</th><th>Where it lives</th><th>How to delete it</th><th>What it does not affect</th></tr></thead>
+          <tbody>
+            <tr><td>Planner records</td><td>App-private Room database on your device</td><td>Delete the item in its module, or clear app storage</td><td>Google Calendar events or Drive backups already created</td></tr>
+            <tr><td>Notes, journals, memories, messages</td><td>Encrypted local database fields</td><td>Delete the item in the app, or clear app storage</td><td>Same as above</td></tr>
+            <tr><td>Local backups</td><td>App-private storage</td><td>Clear app storage or uninstall the app</td><td>Cloud backups and calendar events</td></tr>
+            <tr><td>Google Drive backups</td><td>Your Google Drive <code>appDataFolder</code></td><td>Automatic retention keeps three; see the limitation below</td><td>Local records and calendar events</td></tr>
+            <tr><td>Google Calendar events</td><td>Your Google Calendar</td><td>Delete the event or the “Biyas Planner” calendar in Google Calendar</td><td>Local records and Drive backups</td></tr>
+            <tr><td>Google authorization</td><td>Your Google Account</td><td>Revoke at <a href="https://myaccount.google.com/connections" target="_blank">Google Account connections</a></td><td>Does not delete existing events or backup files</td></tr>
+            <tr><td>API credentials</td><td>App-private local storage</td><td>Delete or disable the credential in Settings → API &amp; Integrations</td><td>Data already sent to an external service</td></tr>
+            <tr><td>External integration data</td><td>The service or backend you configured</td><td>Use that service’s controls; rotate its keys</td><td>Local planner records</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="grid grid-2" style="margin-top:2rem">
+        <div class="reveal">
+          <h2>Delete records inside the app</h2>
+          <p>Most modules provide a delete action for individual records: tasks and subtasks, alarms, reminders, scheduled messages, habits, notes, memories, countdowns, daily expenses, ledger books and transactions, KHAPA budgets and expenses, financial reports, Quran documents and bookmarks, focus sessions, mood entries and imported religious content.</p>
+          <p>Deleting a record removes it from the local database. If the record had been exported to Google Calendar, the mapping is removed during a later calendar sync. A Google event may remain until that sync runs, or until you delete it in Google Calendar.</p>
+        </div>
+        <div class="reveal">
+          <h2>Remove all local data</h2>
+          <p>On Android, open <strong>Settings → Apps → Biyas Planner → Storage → Clear storage</strong>. This removes the app’s private database, preferences, local backups and integration configuration. Uninstalling the app removes the same app-private data.</p>
+          <p><strong>This is irreversible</strong> unless you have a working backup. It does not delete Google Drive files, Google Calendar events or data held by an external service.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-tight">
+    <div class="shell">
+      <div class="split">
+        <div class="reveal">
+          <p class="eyebrow">Google Drive</p>
+          <h2>Encrypted backups in your own Drive.</h2>
+          <p>Biyas Planner keeps at most three encrypted backups in its private Drive app-data folder. After each successful upload, it lists its own backup files and deletes older ones automatically. The files are not visible in the ordinary Drive interface.</p>
+          <p><strong>Current limitation:</strong> the app does not yet expose a control to delete one individual cloud backup on demand. Disconnecting the Google account or revoking authorization stops future access but does not delete files that already exist. The developer cannot access your Drive app-data folder, so the developer cannot delete these files for you.</p>
+          <p>This limitation is recorded as an application-level release-readiness item. It will be corrected in the app only with the developer’s explicit approval and a new release; this website does not claim it is already available.</p>
+        </div>
+        <div class="split-media reveal">
+          <div class="callout rose">
+            <p><strong>What you can do today.</strong> Limit exposure by backing up only when needed, keeping the backup password safe, and disconnecting Drive when you no longer want automatic backups. The app’s retention rule limits stored backups to three. If you need cloud backups removed immediately, do not rely on this website or the developer to do it; the app currently lacks the control.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="shell">
+      <div class="section-head reveal">
+        <p class="eyebrow">Google Calendar</p>
+        <h2>Deleting the copy in Google.</h2>
+        <p class="lead">Calendar export creates a dedicated “Biyas Planner” calendar. You can remove the exported data without touching your planner records.</p>
+      </div>
+      <div class="grid grid-3">
+        <article class="card reveal"><h3>One event</h3><p>Delete the event in Google Calendar. A later Biyas Planner sync may recreate it if the planner record still exists and calendar sync remains enabled.</p></article>
+        <article class="card reveal" style="--delay:60ms"><h3>The whole calendar</h3><p>In Google Calendar, remove the “Biyas Planner” calendar. This removes all events in that dedicated calendar. Planner records remain on the device.</p></article>
+        <article class="card reveal" style="--delay:120ms"><h3>Disable future sync</h3><p>Turn off automatic synchronization, or disconnect the Google account in the app. Existing Google events stay until you delete them in Google Calendar.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-tight">
+    <div class="shell">
+      <div class="split reverse">
+        <div class="split-media reveal">
+          <div class="card">
+            <h3>No developer-managed account</h3>
+            <p>Biyas Planner does not create a username, password, profile or account on a developer server. There is no central account-deletion portal because there is no developer account and no developer copy of your data.</p>
+            <p>The Google Play account-deletion requirement applies to apps that allow users to create an account. It does not apply here in the form of a developer account, but the app still needs accurate in-app deletion controls and disclosure. The current Google Drive backup deletion gap is documented above rather than being concealed.</p>
+          </div>
+        </div>
+        <div class="reveal">
+          <p class="eyebrow">Access revocation</p>
+          <h2>Revoke access, rotate secrets.</h2>
+          <ul class="check-list">
+            <li><strong>Google:</strong> remove Biyas Planner at <a href="https://myaccount.google.com/connections" target="_blank">Google Account connections</a>.</li>
+            <li><strong>Local API:</strong> delete the credential in Settings → API &amp; Integrations and stop any active session.</li>
+            <li><strong>Outgoing OAuth:</strong> clear the connection’s tokens in the app and revoke the token at the provider.</li>
+            <li><strong>Webhooks:</strong> delete the webhook and rotate its signing secret.</li>
+            <li><strong>User-owned backend:</strong> revoke the device token from the backend and rotate its external API key.</li>
+            <li><strong>LAN certificate:</strong> remove the imported PKCS#12 material from the app.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="shell narrow">
+      <div class="reveal">
+        <h2>Requesting help</h2>
+        <p>Because the developer cannot access your local database or Google account, a deletion request cannot be performed remotely. If you need help understanding which action removes which data, contact {{PRIVACY_EMAIL_LINK}} or the <a href="/support.html">Support page</a> without sending passwords, full financial records or private journal content.</p>
+        <p>For data held by a user-owned backend or external service, contact that operator directly. For Google data, use Google’s controls or the Google Calendar interface.</p>
+      </div>
+      <div class="callout rose reveal">
+        <p><strong>Uninstalling is not a universal delete.</strong> Uninstalling removes app-private local data. It does not delete Google Drive backups, Google Calendar events or records sent to an external integration. Those require the separate actions above.</p>
+      </div>
+    </div>
+  </section>

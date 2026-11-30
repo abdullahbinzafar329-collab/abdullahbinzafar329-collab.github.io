@@ -1,0 +1,153 @@
+  <section class="page-hero">
+    <div class="shell">
+      <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/index.html">Home</a><span>/</span><span>API integrations</span></nav>
+      <p class="eyebrow">Optional · Disabled by default</p>
+      <h1>Connect your own software. Keep your own infrastructure.</h1>
+      <p class="lead">Biyas Planner includes an optional integration system for automation, local desktop access and a user-owned backend. It does not call home to a developer cloud, does not provide a hosted API, and stays inactive until you enable it.</p>
+      <div class="chip-row">
+        <span class="chip">Off by default</span>
+        <span class="chip">Loopback local API</span>
+        <span class="chip">Bring your own backend</span>
+        <span class="chip">No developer server</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="shell">
+      <div class="section-head reveal">
+        <p class="eyebrow">Three connection modes</p>
+        <h2>Local, self-hosted, or outward.</h2>
+        <p class="lead">The modes are independent. Enabling one does not enable another, and normal planner use, widgets, wallpaper, backups and interface profiles do not depend on any of them.</p>
+      </div>
+      <div class="table-wrap reveal">
+        <table>
+          <thead><tr><th>Mode</th><th>Transport</th><th>Hosting</th><th>Default</th></tr></thead>
+          <tbody>
+            <tr><td>Local API</td><td>HTTP on <code>127.0.0.1</code>; optional user-supplied TLS certificate for LAN access</td><td>None; a foreground service while you keep a session active</td><td>Off</td></tr>
+            <tr><td>User-owned backend</td><td>HTTPS, or local/private HTTP during setup</td><td>Deployed and paid for by you, from the supplied reference implementation</td><td>Off</td></tr>
+            <tr><td>Outgoing REST</td><td>HTTPS; local/private HTTP permitted for testing</td><td>The external API you choose</td><td>Off</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="grid grid-3">
+        <article class="card reveal">
+          <span class="icon-tile"><svg aria-hidden="true"><use href="#i-terminal"></use></svg></span>
+          <h3>Local API</h3>
+          <p>A bounded REST API for tasks, expenses, habits, countdowns, ledger, KHAPA, note metadata and the religious library. It binds to loopback by default and is deliberately not exposed to the LAN in plaintext.</p>
+        </article>
+        <article class="card reveal" style="--delay:60ms">
+          <span class="icon-tile gold"><svg aria-hidden="true"><use href="#i-database"></use></svg></span>
+          <h3>User-owned backend</h3>
+          <p>A pairing protocol with a one-time code and per-device bearer token, supporting manual or periodic push/pull of tasks, expenses and countdowns. The reference backend is single-tenant by design.</p>
+        </article>
+        <article class="card reveal" style="--delay:120ms">
+          <span class="icon-tile"><svg aria-hidden="true"><use href="#i-plug"></use></svg></span>
+          <h3>Outgoing connections</h3>
+          <p>Generic REST/JSON connections with bearer, API key, basic auth, OAuth 2.0 Authorization Code + PKCE, or explicit no-auth; JSON body templates; optional automatic delivery for tasks and expenses.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-tight">
+    <div class="shell">
+      <div class="split">
+        <div class="reveal">
+          <p class="eyebrow">Credentials &amp; permissions</p>
+          <h2>Narrow by default. Revocable by design.</h2>
+          <p class="lead">Local API credentials start with no permissions selected, and the interface requires at least one. The raw token is shown once; the device keeps only a SHA-256 verifier and fingerprint.</p>
+          <div class="table-wrap" style="min-width:0">
+            <table style="min-width:0">
+              <thead><tr><th>Permission</th><th>Access</th></tr></thead>
+              <tbody>
+                <tr><td><code>tasks:read</code>, <code>tasks:create</code>, <code>tasks:update</code>, <code>tasks:delete</code></td><td>Tasks</td></tr>
+                <tr><td><code>expenses:read</code>, <code>expenses:create</code>, <code>expenses:update</code>, <code>expenses:delete</code></td><td>Daily expenses</td></tr>
+                <tr><td><code>habits:read</code>, <code>countdowns:read</code>, <code>countdowns:create</code></td><td>Read and limited create</td></tr>
+                <tr><td><code>ledger:read</code>, <code>khapa:read</code></td><td>Financial summaries, read-only</td></tr>
+                <tr><td><code>notes:read</code></td><td>Note metadata only; encrypted bodies are never returned</td></tr>
+                <tr><td><code>religious_library:read</code></td><td>Religious library, read-only</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="card-note" style="font-size:0.8rem">Writes require an <code>Idempotency-Key</code> header. Repeated requests with the same credential, method, path and key return the stored response instead of repeating the operation.</p>
+        </div>
+        <div class="split-media reveal">
+          <div class="card">
+            <h3>Security boundaries</h3>
+            <ul class="check-list" style="margin-top:0.8rem">
+              <li>The local API binds only to <code>127.0.0.1</code> by default.</li>
+              <li>Optional LAN mode requires a user-supplied PKCS#12 certificate and key; the project does not operate a certificate authority.</li>
+              <li>Remote destinations require HTTPS; plain HTTP is restricted to loopback and private hosts.</li>
+              <li>OAuth tokens, webhook secrets and backend device tokens are encrypted with Android Keystore AES-GCM.</li>
+              <li>Incoming API tokens are stored only as hashes, never as raw values.</li>
+              <li>Backups include non-secret integration configuration but never tokens, hashes, secrets or recovery credentials.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="shell">
+      <div class="section-head reveal">
+        <p class="eyebrow">Outgoing webhooks</p>
+        <h2>Signed, bounded, and queued.</h2>
+        <p class="lead">If you configure a webhook, Biyas Planner can deliver a bounded JSON payload for selected events. Delivery runs through a constrained WorkManager job with retries and a manual flush action.</p>
+      </div>
+      <div class="grid grid-4">
+        <article class="card reveal"><h3>Events</h3><p><code>task.created</code>, <code>task.updated</code>, <code>task.completed</code>, <code>expense.created</code>, <code>expense.updated</code>, <code>countdown.created</code> and <code>integration.ping</code>.</p></article>
+        <article class="card reveal" style="--delay:60ms"><h3>Signature</h3><p><code>Biyas-Signature: sha256=&lt;HMAC-SHA256(secret, timestamp + "." + body)&gt;</code>, with <code>Biyas-Event</code> and <code>Biyas-Timestamp</code> headers.</p></article>
+        <article class="card reveal" style="--delay:120ms"><h3>Payload</h3><p>The affected record only, filtered to the fields you select. If no fields are selected, the complete supported record is included, with its ID retained for correlation.</p></article>
+        <article class="card reveal" style="--delay:180ms"><h3>Transport</h3><p>Remote destinations require HTTPS; local and private HTTP is allowed for local testing. Redirects are not followed with credentials.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-tight">
+    <div class="shell">
+      <div class="section-head reveal">
+        <p class="eyebrow">What the developer does not provide</p>
+        <h2>No hosted service. No universal compatibility.</h2>
+      </div>
+      <div class="grid grid-2">
+        <div class="reveal">
+          <ul class="check-list" style="margin-top:0">
+            <li>No developer-owned relay, cloud database, queue or API gateway.</li>
+            <li>No paid integration subscription and no developer-funded hosting.</li>
+            <li>No provider-specific SDKs for GraphQL, XML-RPC, JSON-RPC or proprietary protocols.</li>
+            <li>No confidential OAuth client flows in the app; public-client PKCE only.</li>
+            <li>No automatic response-to-planner import mapping; response paths are for diagnostics.</li>
+          </ul>
+        </div>
+        <div class="reveal">
+          <div class="callout">
+            <p><strong>Your infrastructure, your responsibility.</strong> If you connect external software or deploy the reference backend, you are responsible for its hosting, cost, TLS, access control, backups and compliance. A backend operator can read the data stored on that backend; the protocol does not promise end-to-end encryption against the operator.</p>
+          </div>
+          <div class="callout rose">
+            <p><strong>Not every service will connect.</strong> Biyas Planner speaks a defined REST/JSON protocol. Services that need a proprietary SDK or a confidential server-side OAuth exchange require a user-owned adapter. No universal compatibility is claimed.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="shell narrow">
+      <div class="reveal">
+        <p class="eyebrow">Revocation</p>
+        <h2>Turn it off, then rotate the secret.</h2>
+        <p>Disabling an integration stops new work but does not delete data already delivered to an external service. To fully retire a connection:</p>
+        <ol>
+          <li>Disable or delete the credential or connection in <strong>Settings → API &amp; Integrations</strong>.</li>
+          <li>Revoke the corresponding token in the external provider’s dashboard.</li>
+          <li>Remove or rotate the backend’s external API key and device tokens.</li>
+          <li>Delete any data you no longer want on that external system, under its own controls.</li>
+        </ol>
+        <p>Local API sessions can be stopped from the persistent notification. A LAN session’s certificate and password remain local and encrypted.</p>
+        <p class="reveal"><a class="hairline-link" href="/security.html">Security and data protection
+          <svg class="arrow" aria-hidden="true"><use href="#i-arrow"></use></svg></a></p>
+      </div>
+    </div>
+  </section>

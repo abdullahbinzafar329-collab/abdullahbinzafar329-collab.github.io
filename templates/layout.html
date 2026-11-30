@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="{{LANG}}" dir="{{DIR}}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{TITLE}}</title>
+  <meta name="description" content="{{DESCRIPTION}}">
+  <link rel="canonical" href="{{CANONICAL}}">
+  <link rel="alternate" hreflang="en" href="{{ALT_EN}}">
+  <link rel="alternate" hreflang="ur" href="{{ALT_UR}}">
+  <link rel="alternate" hreflang="x-default" href="{{ALT_EN}}">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="{{APP_NAME}}">
+  <meta property="og:title" content="{{OG_TITLE}}">
+  <meta property="og:description" content="{{DESCRIPTION}}">
+  <meta property="og:url" content="{{CANONICAL}}">
+  <meta property="og:image" content="{{OG_IMAGE}}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="{{OG_LOCALE}}">
+  <meta property="og:locale:alternate" content="{{OG_LOCALE_ALT}}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{OG_TITLE}}">
+  <meta name="twitter:description" content="{{DESCRIPTION}}">
+  <meta name="twitter:image" content="{{OG_IMAGE}}">
+  <meta name="theme-color" content="#0b0710">
+  <meta name="color-scheme" content="dark">
+  {{VERIFICATION_META}}
+  <link rel="icon" type="image/svg+xml" href="{{ROOT}}assets/img/logo.svg">
+  <link rel="icon" type="image/png" sizes="48x48" href="{{ROOT}}assets/img/favicon-48.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="{{ROOT}}assets/img/favicon-96.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="{{ROOT}}assets/img/apple-touch-icon.png">
+  <link rel="manifest" href="{{ROOT}}site.webmanifest">
+  <link rel="stylesheet" href="{{ROOT}}assets/css/site.css">
+  {{PRELOAD}}
+  <script>document.documentElement.classList.add('js');</script>
+  {{JSONLD}}
+</head>
+<body data-page="{{PAGE}}">
+  <a class="skip-link" href="#main">{{SKIP}}</a>
+  <svg class="icon-sprite" aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden">
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18M8 14h2M14 14h2M8 18h2"/></symbol>
+    <symbol id="i-wallet" viewBox="0 0 24 24"><path d="M4 7.5A2.5 2.5 0 0 1 6.5 5H19v14H6.5A2.5 2.5 0 0 1 4 16.5v-9Z"/><path d="M4 8h15M15 13h4"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 15.2A8.2 8.2 0 0 1 8.8 4 8.5 8.5 0 1 0 20 15.2Z"/><path d="M17 4.5l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7.7-1.8Z"/></symbol>
+    <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.2-2.9 7.6-7 9-4.1-1.4-7-4.8-7-9V6l7-3Z"/><path d="M9 12l2 2 4-4"/></symbol>
+    <symbol id="i-plug" viewBox="0 0 24 24"><path d="M9 3v5M15 3v5M7 8h10v3a5 5 0 0 1-5 5v0a5 5 0 0 1-5-5V8ZM12 16v5"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 15v2"/></symbol>
+    <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="M12 3l1.6 4.4L18 9l-4.4 1.6L12 15l-1.6-4.4L6 9l4.4-1.6L12 3ZM19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15ZM5 13l.6 1.6 1.6.6-1.6.6L5 17.4l-.6-1.6-1.6-.6 1.6-.6L5 13Z"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></symbol>
+    <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 18h10a4 4 0 0 0 .7-7.9A6 6 0 0 0 6.2 9.4 4.3 4.3 0 0 0 7 18Z"/><path d="M12 12v6M9.5 14.5L12 12l2.5 2.5"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5V5.5Z"/><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20M8 7h8"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 9a6 6 0 0 1 12 0c0 5 2 6 2 6H4s2-1 2-6ZM10 20h4"/></symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4V8Z"/><circle cx="12" cy="13" r="3.2"/></symbol>
+    <symbol id="i-map" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11Z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+    <symbol id="i-database" viewBox="0 0 24 24"><ellipse cx="12" cy="5.5" rx="7" ry="3"/><path d="M5 5.5v13c0 1.7 3.1 3 7 3s7-1.3 7-3v-13M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 6 .5l2-2a4 4 0 0 0-5.7-5.7l-1.2 1.2"/><path d="M14 10a4 4 0 0 0-6-.5l-2 2a4 4 0 0 0 5.7 5.7l1.2-1.2"/></symbol>
+    <symbol id="i-terminal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7 9l3 3-3 3M13 15h4"/></symbol>
+  </svg>
+  <header class="site-header" data-header>
+    <div class="shell header-inner">
+      <a class="brand" href="{{HOME_URL}}" aria-label="{{BRAND_ARIA}}">
+        <span class="brand-tile"><img src="{{ROOT}}assets/img/logo.svg" width="42" height="42" alt=""></span>
+        <span class="brand-text"><strong>{{APP_NAME}}</strong><span>{{BRAND_OFFICIAL}}</span></span>
+      </a>
+      <button class="nav-toggle" type="button" data-nav-toggle aria-controls="site-nav" aria-expanded="false">
+        <svg class="open-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        <svg class="close-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        <span class="sr-only">{{MENU}}</span>
+      </button>
+      <nav class="site-nav" id="site-nav" aria-label="{{NAV_ARIA}}">
+        {{NAV}}
+      </nav>
+      <div class="header-actions">
+        <a class="lang-switch" href="{{ALT_URL}}" hreflang="{{ALT_LANG}}" lang="{{ALT_LANG}}" data-lang-link>{{ALT_LABEL}}</a>
+        <a class="btn btn-primary btn-small" href="{{DOWNLOAD_URL}}">{{DOWNLOAD}}</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+{{BODY}}
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="{{HOME_URL}}">
+            <span class="brand-tile"><img src="{{ROOT}}assets/img/logo.svg" width="42" height="42" alt=""></span>
+            <span class="brand-text"><strong>{{APP_NAME}}</strong><span>{{BRAND_OFFICIAL}}</span></span>
+          </a>
+          <p>{{FOOTER_INTRO}}</p>
+          <div class="footer-lang">
+            <a href="/index.html" hreflang="en" lang="en">English</a>
+            <span aria-hidden="true">·</span>
+            <a href="/ur/index.html" hreflang="ur" lang="ur">اردو</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>{{FOOTER_PRODUCT}}</h4>
+          <ul>{{FOOTER_PRODUCT_LINKS}}</ul>
+        </div>
+        <div class="footer-col">
+          <h4>{{FOOTER_TRUST}}</h4>
+          <ul>{{FOOTER_TRUST_LINKS}}</ul>
+        </div>
+        <div class="footer-col">
+          <h4>{{FOOTER_CONNECT}}</h4>
+          <ul>{{FOOTER_CONNECT_LINKS}}</ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© {{YEAR}} {{APP_NAME}}. {{FOOTER_RIGHTS}}</p>
+        <p class="footer-legal">{{FOOTER_TRADEMARKS}}</p>
+      </div>
+    </div>
+  </footer>
+
+  <aside class="lang-return" data-lang-return hidden>
+    <span>{{LANG_RETURN_TEXT}}</span>
+    <a href="{{ROOT}}ur/index.html" lang="ur" hreflang="ur" data-lang-link>اردو میں پڑھیں</a>
+    <button type="button" aria-label="{{LANG_RETURN_CLOSE}}">×</button>
+  </aside>
+
+  <script src="{{ROOT}}assets/js/site.js" defer></script>
+</body>
+</html>

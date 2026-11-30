@@ -1,0 +1,212 @@
+  <section class="page-hero">
+    <div class="shell">
+      <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/index.html">Home</a><span>/</span><span>Privacy Policy</span></nav>
+      <p class="eyebrow">Legal · English</p>
+      <h1>Privacy Policy</h1>
+      <p class="lead">This policy explains what Biyas Planner does with your information, what stays on your device, what can be sent to Google or to services you configure yourself, and how to delete it.</p>
+    </div>
+  </section>
+
+  <section class="shell">
+    <div class="legal-layout">
+      <aside class="legal-toc" aria-label="Contents">
+        <strong>Contents</strong>
+        <ol>
+          <li><a href="#s1">Who we are</a></li>
+          <li><a href="#s2">Scope and summary</a></li>
+          <li><a href="#s3">Information you create</a></li>
+          <li><a href="#s4">Local storage and security</a></li>
+          <li><a href="#s5">Device permissions</a></li>
+          <li><a href="#s6">Google account authorization</a></li>
+          <li><a href="#s7">Google Calendar</a></li>
+          <li><a href="#s8">Google Drive backups</a></li>
+          <li><a href="#s9">External API integrations</a></li>
+          <li><a href="#s10">Namaz timings and imports</a></li>
+          <li><a href="#s11">This website</a></li>
+          <li><a href="#s12">What we do not collect</a></li>
+          <li><a href="#s13">Sharing and sale</a></li>
+          <li><a href="#s14">Retention</a></li>
+          <li><a href="#s15">Deletion and choices</a></li>
+          <li><a href="#s16">Children</a></li>
+          <li><a href="#s17">International processing</a></li>
+          <li><a href="#s18">Your rights</a></li>
+          <li><a href="#s19">Changes</a></li>
+          <li><a href="#s20">Contact</a></li>
+        </ol>
+      </aside>
+
+      <article class="legal">
+        <div class="meta">
+          <span>Effective date: <b>{{PRIVACY_EFFECTIVE}}</b></span>
+          <span>Last updated: <b>{{LAST_UPDATED}}</b></span>
+          <span>Applies to: <b>Biyas Planner for Android</b></span>
+        </div>
+
+        <div class="callout">
+          <p><strong>In one paragraph.</strong> Biyas Planner is an offline-first Android planner with no developer account and no developer-operated cloud. Your planner records are stored on your device. Optional Google integrations send only the data needed for a dedicated Google Calendar export and password-encrypted Google Drive backups. Optional external API integrations send data only where you configure them to. The developer does not receive your planner records, Google data, calendar entries, financial records or backups.</p>
+        </div>
+
+        <h2 id="s1"><span class="section-num">01</span>Who we are</h2>
+        <p>Biyas Planner is an Android application developed by {{DEVELOPER_NAME}}, an individual developer based in Pakistan. References to “Biyas Planner”, “the app”, “we”, “us” or “our” mean the application and its developer. This policy does not describe a company, a registered office, or a developer-operated server, because none is involved in the current application.</p>
+        <p>Privacy questions and data requests can be sent to {{PRIVACY_EMAIL_LINK}}. General support is available through the <a href="/support.html">Support page</a>.</p>
+
+        <h2 id="s2"><span class="section-num">02</span>Scope and summary</h2>
+        <p>This policy applies to the Biyas Planner Android application, its native widgets, and this website. It does not apply to the iOS version, which is still in development and is not publicly available, or to third-party services you choose to use.</p>
+        <p>What this means in practice:</p>
+        <ul>
+          <li><strong>Local by default.</strong> Planner records are stored in a private database on your device. The developer has no server that receives them.</li>
+          <li><strong>Google is optional.</strong> Google account authorization is requested only when you choose to connect Google Calendar or Google Drive backup.</li>
+          <li><strong>External connections are optional.</strong> The local API, user-owned backend, outgoing REST connections and webhooks are disabled by default.</li>
+          <li><strong>No advertising or analytics in the app.</strong> The current application contains no advertising SDK, behavioural analytics SDK or crash-reporting service.</li>
+          <li><strong>No developer access.</strong> The developer cannot read your local database, Google Drive app-data folder, Google Calendar or external integrations.</li>
+        </ul>
+
+        <h2 id="s3"><span class="section-num">03</span>Information you create in the app</h2>
+        <p>Biyas Planner lets you create and store the following categories of information. They are processed locally unless you explicitly connect an external service that receives them:</p>
+        <ul>
+          <li><strong>Planning records:</strong> alarms, reminders, scheduled messages, tasks and subtasks, countdowns, habits and habit progress, focus sessions and mood entries.</li>
+          <li><strong>Personal notes and memories:</strong> notes, journal entries, memories, tags, moods and attachment references you select from your device.</li>
+          <li><strong>Financial records:</strong> daily expenses, ledger books and transactions, transfers, KHAPA budgets, expenses and reports, and generated PDF report files.</li>
+          <li><strong>Faith records and preferences:</strong> prayer completion records, Namaz timing results, Quran PDF document references, reading position, bookmarks and page annotations, imported Ayat, Ahadith, Duas and Azkar, their sources and verification flags.</li>
+          <li><strong>Preferences:</strong> theme, colours, interface profile, background choice and overlay, widget settings, intro animation, lock timeout and notification privacy settings.</li>
+          <li><strong>Security data:</strong> salted PBKDF2 hashes of your PIN, password and recovery answers, recovery questions, and biometric-enabled and unlock preferences. The app does not store your PIN, password or recovery answers in plain text.</li>
+        </ul>
+        <p>You choose what to enter. Please avoid entering unnecessary sensitive information about other people without their permission.</p>
+
+        <h2 id="s4"><span class="section-num">04</span>Local storage and security</h2>
+        <p>Planner data is stored in a Room database in the app’s private storage, with preferences in Android DataStore and some integration settings in app-private preferences. Android app sandboxing prevents other ordinary apps from reading this data, subject to device security and operating-system behaviour.</p>
+        <p>The following protections are implemented in the current application:</p>
+        <ul>
+          <li>Notes, journal entries, memories and scheduled message bodies are encrypted with an AES-GCM key held in the Android Keystore.</li>
+          <li>PIN, password and recovery answers are stored as salted PBKDF2 hashes, not plain text.</li>
+          <li>Optional biometric unlock is handled by AndroidX Biometric and the operating system. Biyas Planner does not receive or store your fingerprint or face data.</li>
+          <li>Incoming local-API credentials are stored as SHA-256 verifiers; outgoing integration secrets and OAuth tokens are encrypted with the Android Keystore.</li>
+          <li>Cloud backup payloads are encrypted with a password you set, using PBKDF2-HMAC-SHA256 and AES-256-GCM.</li>
+          <li>Android auto-backup is disabled for the app.</li>
+        </ul>
+        <p>Not every record is encrypted at the application layer. The Room database as a whole relies on Android app sandboxing and device storage encryption; only the specific fields listed above receive additional application-level encryption. No method of storage is completely secure, and the developer cannot guarantee security against a compromised device, a rooted device, malware, an unlocked device or someone who knows your credentials.</p>
+
+        <h2 id="s5"><span class="section-num">05</span>Device permissions</h2>
+        <p>Biyas Planner requests Android permissions only for the features that need them. You can deny a permission and continue using the rest of the app, although the related feature will not work.</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Permission</th><th>Purpose</th><th>Data handling</th></tr></thead>
+            <tbody>
+              <tr><td>Notifications and full-screen notifications</td><td>Alarms, reminders, countdowns and scheduled-message prompts</td><td>Generated locally. Sensitive notification content can be hidden in settings.</td></tr>
+              <tr><td>Exact alarms and boot/time-change receivers</td><td>Reliable alarm scheduling and restoring schedules after restart or clock changes</td><td>Schedule records remain local.</td></tr>
+              <tr><td>Contacts</td><td>Choosing a WhatsApp or email recipient for a scheduled message</td><td>Selected name, phone number or email is stored in the scheduled-message record on the device. It is not sent to the developer.</td></tr>
+              <tr><td>Approximate and precise location</td><td>Calculating the Qibla bearing for your position</td><td>Used on the device to compute the bearing. It is not stored in the planner database or sent to the developer.</td></tr>
+              <tr><td>Camera</td><td>Optional camera preview while aligning the Qibla finder</td><td>Preview only; the app does not capture, save or upload camera images in this feature.</td></tr>
+              <tr><td>Set wallpaper</td><td>Applying a wallpaper created in Wallpaper Studio</td><td>Generated on the device and applied through Android.</td></tr>
+              <tr><td>Internet</td><td>Optional Google integrations, Namaz timing retrieval, user-requested content imports and external API connections</td><td>Used only for the features described in this policy.</td></tr>
+              <tr><td>Foreground services</td><td>Alarm ringing and an explicitly started local API session</td><td>Shows the required system notification; no developer server is involved.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Biyas Planner uses Android’s document picker for PDF, DOCX, image and attachment selection. It does not request broad storage access to browse your files.</p>
+
+        <h2 id="s6"><span class="section-num">06</span>Google account authorization</h2>
+        <p>Google authorization is optional. You can use the planner, its local security, finances, faith tools, widgets and local backups without connecting any Google account.</p>
+        <p>When you choose to connect, Biyas Planner uses Google Sign-In to request basic email access and the Google Drive app-data scope. Google Calendar access is requested separately when you use calendar synchronization. The exact API scopes requested by the Android source are:</p>
+        <ul>
+          <li><code>https://www.googleapis.com/auth/calendar</code> — Google Calendar API, classified by Google as a sensitive scope.</li>
+          <li><code>https://www.googleapis.com/auth/drive.appdata</code> — Google Drive API, a non-sensitive app-data scope.</li>
+          <li><code>email</code> through Google Sign-In <code>requestEmail()</code> — used to display the connected account. No Gmail, Contacts or profile-photo scope is requested by Biyas Planner.</li>
+        </ul>
+        <p>The connected account’s email address is stored locally so the app can show which account is connected and associate calendar mappings. It is not sent to the developer. Google processes the authorization according to its own terms and privacy policy. Biyas Planner’s use of information received from Google APIs follows the Google API Services User Data Policy, including the Limited Use requirements.</p>
+
+        <h2 id="s7"><span class="section-num">07</span>Google Calendar</h2>
+        <p>Calendar synchronization is a one-way export from Biyas Planner to a calendar named “Biyas Planner” in your Google account. It is optional and is not required to use the app’s calendar view.</p>
+        <ul>
+          <li><strong>Data sent to Google:</strong> event title, event detail, start and end time, the device’s time zone, and the calendar identifier.</li>
+          <li><strong>Data read from Google:</strong> your calendar list’s summaries and access roles, used only to locate or create the dedicated calendar. Biyas Planner does not import Google Calendar events into the planner or display your other calendars.</li>
+          <li><strong>Storage:</strong> a local mapping table stores the account email, calendar ID, Google event ID, status and timestamps. The Google access token is obtained when needed and is not written into the app’s database or preferences.</li>
+          <li><strong>Control:</strong> you can enable or disable automatic synchronization, choose which planner categories are exported, run a manual sync, or turn calendar synchronization off. Deleting a planner record and running a sync deletes its mapped Google event.</li>
+          <li><strong>Retention:</strong> Google Calendar events remain in your Google account until you delete them in Google Calendar, delete the dedicated calendar, or delete them through a later sync. Disabling synchronization does not delete events that already exist.</li>
+        </ul>
+
+        <h2 id="s8"><span class="section-num">08</span>Google Drive backups</h2>
+        <p>Google Drive backup is optional. When you connect Drive and choose to back up, Biyas Planner creates a JSON snapshot of app records, encrypts it with a password you set, and uploads the encrypted envelope to the hidden <code>appDataFolder</code> that Google Drive reserves for this application.</p>
+        <ul>
+          <li><strong>Access is limited by the API scope:</strong> the app-data scope permits access only to files that Biyas Planner itself created in that private folder. Biyas Planner cannot read or list your other Drive files.</li>
+          <li><strong>Encryption:</strong> PBKDF2-HMAC-SHA256 with 120,000 iterations derives a 256-bit key; AES-256-GCM provides authenticated encryption. The backup password is separate from your Google password and your app password.</li>
+          <li><strong>Local password storage:</strong> the backup password is stored locally on your device so scheduled backups can run. It is not sent to Google or to the developer.</li>
+          <li><strong>Retention:</strong> after a successful upload, the app lists its own backup files and deletes older ones, keeping at most three. Automatic backup frequency is optional and scheduled through Android WorkManager.</li>
+          <li><strong>Restoration:</strong> the app lists its own encrypted backups, downloads the selected file, asks for the backup password and imports the snapshot.</li>
+          <li><strong>Deletion:</strong> older backups are removed automatically by retention. A user-facing control to delete an individual cloud backup is not currently exposed in the app; see <a href="/data-deletion.html">Data Deletion</a> for the exact limitation and available steps.</li>
+        </ul>
+
+        <h2 id="s9"><span class="section-num">09</span>External API integrations</h2>
+        <p>Biyas Planner includes an optional integration system that is disabled by default. It can provide a loopback local API for software on the same device, connect to a backend you deploy yourself, send data to external REST endpoints you configure, and deliver signed webhooks.</p>
+        <p>When you enable and configure an integration, the records required by that integration are sent to the destination you chose. The developer does not operate, receive, fund or monitor those destinations. You are responsible for the external service, its credentials, its privacy policy, its security and its retention. A backend operator can read data stored on that backend; the protocol does not promise end-to-end encryption against the operator.</p>
+        <p>Local API credentials are permission-scoped. Note bodies are never returned by the local API, and ledger, KHAPA and religious-library access is read-only. Integration secrets are encrypted locally or stored as hashes. Backups include non-secret integration configuration but never secrets, hashes, access tokens or recovery credentials.</p>
+
+        <h2 id="s10"><span class="section-num">10</span>Namaz timings and religious-content imports</h2>
+        <p>When you use the Namaz timing feature, Biyas Planner requests the public Karachi prayer-timing page from Hamariweb. The request includes standard network information such as your IP address and a Biyas Planner user-agent, but no account identifier. The parsed prayer times are stored locally.</p>
+        <p>If you import religious content from a website URL, PDF or DOCX file, the app processes the content you select. A URL import makes a network request to that URL, which necessarily reveals your IP address to that server. Imported content is stored locally for your review and use. The developer does not receive it. You are responsible for having the right to import and use that material.</p>
+
+        <h2 id="s11"><span class="section-num">11</span>This website</h2>
+        <p>This website is a static site hosted on GitHub Pages. It does not use cookies, advertising trackers, cross-site tracking, fingerprinting, session recording or analytics. It does not collect application data. Web fonts are self-hosted, so the site does not send font requests to a third-party font service.</p>
+        <p>The site uses your browser’s local storage for one purpose: remembering a language preference so an Urdu reader can be offered the Urdu page on a later visit. That preference stays in your browser and is not transmitted to the developer. The site also uses a small amount of JavaScript for navigation and accessible animations; the legal pages are complete without it.</p>
+        <p>GitHub, as the hosting provider, may process standard server logs, including IP addresses, for security and operational purposes under GitHub’s own privacy statement. The developer does not receive or analyse those logs through this website.</p>
+
+        <h2 id="s12"><span class="section-num">12</span>What we do not collect</h2>
+        <p>The current Android application does not include an advertising SDK, an analytics SDK, a behavioural profiler, a crash-reporting service or a developer-operated account system. The developer does not collect:</p>
+        <ul>
+          <li>your planner records, notes, journals, memories or financial records;</li>
+          <li>your Google account email, Google Calendar events or Google Drive backup files;</li>
+          <li>your contacts, location history or camera images;</li>
+          <li>device advertising identifiers or cross-app activity;</li>
+          <li>a developer-side account, profile or usage history.</li>
+        </ul>
+        <p>If you email support, the developer receives what you choose to include in that message. Please do not send passwords, full financial records or private journal content.</p>
+
+        <h2 id="s13"><span class="section-num">13</span>Sharing and sale</h2>
+        <p>We do not sell personal information. We do not share planner data with advertisers, data brokers or information resellers. Data leaves the app only in the following circumstances, each of which you control:</p>
+        <ul>
+          <li>to Google, when you authorize Google Calendar or Google Drive integration;</li>
+          <li>to an external service you configure through the integration system;</li>
+          <li>to a website you choose to request for Namaz timings or content import;</li>
+          <li>to WhatsApp or an email app when you choose to open a prepared message;</li>
+          <li>to the developer, if you voluntarily send a support message.</li>
+        </ul>
+        <p>Google user data is not transferred to the app’s optional external API integrations merely because those integrations are enabled. Google user data is not used for advertising, unrelated profiling or resale.</p>
+
+        <h2 id="s14"><span class="section-num">14</span>Retention</h2>
+        <ul>
+          <li><strong>Local records:</strong> kept until you delete them in the app, clear the app’s storage or uninstall the app.</li>
+          <li><strong>Local backups:</strong> kept in app-private storage until you clear app storage or uninstall the app.</li>
+          <li><strong>Google Drive backups:</strong> up to three encrypted files; older files are deleted automatically after a successful upload. They remain in your Drive until removed by retention, by the app, or by Google’s own controls.</li>
+          <li><strong>Google Calendar events:</strong> retained in your Google account until deleted in Google Calendar or by a later synchronization.</li>
+          <li><strong>Integration data:</strong> retained on your external service according to its policy and your configuration.</li>
+          <li><strong>Support messages:</strong> retained only as long as reasonably necessary to respond and keep a record of the request.</li>
+        </ul>
+
+        <h2 id="s15"><span class="section-num">15</span>Deletion and your choices</h2>
+        <p>You can delete individual records inside each module, clear the app’s storage through Android settings, uninstall the app, disconnect Google integrations, and revoke Google’s authorization from your Google Account. These actions have different effects. The <a href="/data-deletion.html">Data Deletion &amp; Access Revocation page</a> explains each method, what it removes, and what it does not remove.</p>
+        <p>Because Biyas Planner does not create a developer-managed user account, there is no central account-deletion portal. The developer cannot delete data that is stored only on your device or in your own Google account.</p>
+
+        <h2 id="s16"><span class="section-num">16</span>Children</h2>
+        <p>Biyas Planner is a general personal-planning application and is not directed to children under 13. We do not knowingly collect personal information from children. If a child uses the app, a parent or guardian should supervise the device and the optional integrations. If you believe a child has sent personal information to the developer, contact {{PRIVACY_EMAIL_LINK}} so it can be removed.</p>
+
+        <h2 id="s17"><span class="section-num">17</span>International processing</h2>
+        <p>The developer does not operate a server that stores your planner data. If you use Google integrations, Google may process data in countries other than your own under its terms. If you connect a user-owned backend or external service, that provider’s location and safeguards are your responsibility. The website is served through GitHub’s global infrastructure.</p>
+
+        <h2 id="s18"><span class="section-num">18</span>Your rights</h2>
+        <p>Depending on your jurisdiction, you may have rights to access, correct, export, delete or restrict the processing of personal information, and to withdraw consent. For data stored only on your device, you exercise these rights directly in the app and through Android. For data you sent to Google or to an external service, use that provider’s controls. For support messages held by the developer, contact {{PRIVACY_EMAIL_LINK}}.</p>
+        <p>You can export a local backup from the app, which gives you a portable copy of the app’s records. You can revoke Google access at any time at <a href="https://myaccount.google.com/connections" target="_blank">myaccount.google.com/connections</a>.</p>
+
+        <h2 id="s19"><span class="section-num">19</span>Changes to this policy</h2>
+        <p>This policy may be updated when the application changes, when Google requirements change, or when the law requires it. The effective date and last-updated date at the top will change. Material changes affecting how Google user data is used will be disclosed in the app or on this website, and consent will be requested where required before the new use begins. The current policy is always available at this public URL in English and Urdu.</p>
+
+        <h2 id="s20"><span class="section-num">20</span>Contact</h2>
+        <p>Privacy questions and data requests: {{PRIVACY_EMAIL_LINK}}</p>
+        <p>General support: {{SUPPORT_EMAIL_LINK}}</p>
+        <p>Developer: {{DEVELOPER_NAME}}, Pakistan. This is an individual developer, not a registered company; no office address or company registration number is claimed.</p>
+
+        <div class="legal-footer">
+          <p>This policy describes the current Android application and this website. It is not legal advice, and it is not a claim that an independent certification or audit has been completed.</p>
+        </div>
+      </article>
+    </div>
+  </section>

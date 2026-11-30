@@ -1,0 +1,112 @@
+  <section class="page-hero">
+    <div class="shell">
+      <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/index.html">Home</a><span>/</span><span>Download</span></nav>
+      <p class="eyebrow">Availability</p>
+      <h1>Google Play release is being prepared.</h1>
+      <p class="lead">Biyas Planner is complete as an Android application, but publication is a separate milestone. There is no public Play Store listing yet, and this website does not offer an APK, a debug build or a fake download button.</p>
+      <div class="chip-row">
+        <span class="chip">Version {{VERSION}}</span>
+        <span class="chip">Android {{MIN_ANDROID}}+</span>
+        <span class="chip">Free</span>
+        <span class="chip">English &amp; Urdu</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="shell">
+      <div class="grid grid-2">
+        <div class="reveal">
+          <div class="status-panel">
+            <span class="status-dot" aria-hidden="true"></span>
+            <div>
+              <h2>Android · in preparation</h2>
+              <p>Release build, signing, store listing and Google Play review are being completed. This page will be updated when the official listing is live.</p>
+            </div>
+            <span class="chip">Not yet live</span>
+          </div>
+          <div class="status-panel" style="margin-top:0.9rem">
+            <span class="status-dot" style="background:var(--muted-2);box-shadow:none" aria-hidden="true"></span>
+            <div>
+              <h2>iOS · in development</h2>
+              <p>A phased iOS counterpart is being developed separately. It is not publicly available, and no App Store date is announced.</p>
+            </div>
+            <span class="chip">Not available</span>
+          </div>
+          <div class="status-panel" style="margin-top:0.9rem">
+            <span class="status-dot" style="background:var(--gold-soft);box-shadow:0 0 0 5px rgba(232,201,143,.12)" aria-hidden="true"></span>
+            <div>
+              <h2>This website · live</h2>
+              <p>Static, free hosting through GitHub Pages. No account, payment or subscription is required to read the policies.</p>
+            </div>
+            <span class="chip">Live</span>
+          </div>
+        </div>
+        <div class="reveal">
+          <div class="card">
+            <h3>Current Android build</h3>
+            <div class="table-wrap" style="margin:0.8rem 0 1rem">
+              <table style="min-width:0">
+                <tbody>
+                  <tr><td>Version name</td><td>{{VERSION}}</td></tr>
+                  <tr><td>Version code</td><td>{{VERSION_CODE}}</td></tr>
+                  <tr><td>Package ID</td><td><code>{{PACKAGE_ID}}</code></td></tr>
+                  <tr><td>Minimum Android</td><td>Android {{MIN_ANDROID}} (API 26)</td></tr>
+                  <tr><td>Price</td><td>Free</td></tr>
+                  <tr><td>Play Store URL</td><td>Not published yet</td></tr>
+                </tbody>
+              </table>
+            </div>
+            {{PLAY_LINK}}
+            <p class="card-note">The Play Store link will be placed here only after the listing is approved. Until then, any APK offered elsewhere is not an official distribution channel.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-tight">
+    <div class="shell">
+      <div class="section-head reveal">
+        <p class="eyebrow">Before you install</p>
+        <h2>What the app will ask for.</h2>
+        <p class="lead">Biyas Planner requests permissions only for the features that need them. You can deny a permission and continue using the rest of the app.</p>
+      </div>
+      <div class="grid grid-3">
+        <article class="card reveal"><h3>Notifications &amp; alarms</h3><p>For alarms, reminders, countdowns and scheduled-message prompts. Exact alarms depend on Android special access and battery policy.</p></article>
+        <article class="card reveal" style="--delay:60ms"><h3>Contacts</h3><p>Only to choose a recipient for a scheduled WhatsApp or email message. The selected contact detail is stored in that message record locally.</p></article>
+        <article class="card reveal" style="--delay:120ms"><h3>Location &amp; camera</h3><p>Only for the Qibla finder: location computes the bearing, and the camera provides an optional alignment preview. Camera images are not saved or uploaded.</p></article>
+        <article class="card reveal"><h3>Internet</h3><p>For optional Google integrations, Namaz timing retrieval, content imports and external API connections. The core planner works offline.</p></article>
+        <article class="card reveal" style="--delay:60ms"><h3>Files</h3><p>Android’s document picker is used for Quran PDFs, imports and attachments. No broad storage permission is requested.</p></article>
+        <article class="card reveal" style="--delay:120ms"><h3>Google account</h3><p>Optional. Only requested when you connect Google Calendar or Google Drive. The app works without it.</p></article>
+      </div>
+      <p style="margin-top:1.6rem" class="reveal"><a class="hairline-link" href="/privacy.html">Read how each permission is handled
+        <svg class="arrow" aria-hidden="true"><use href="#i-arrow"></use></svg></a></p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="shell">
+      <div class="split">
+        <div class="reveal">
+          <p class="eyebrow">Official distribution</p>
+          <h2>One source, when it is ready.</h2>
+          <p class="lead">Once published, the only official Android distribution will be the Google Play listing linked from this page. The developer does not distribute debug APKs, CI artifacts or signing keys through this website.</p>
+          <ul class="check-list">
+            <li>The Play listing will show the app’s own name, icon and developer identity.</li>
+            <li>The version on this page will be updated to match the published release.</li>
+            <li>The Privacy Policy and Terms links will be the same public URLs you see here.</li>
+            <li>Support will remain email-based; no subscription is required to receive it.</li>
+          </ul>
+        </div>
+        <div class="split-media reveal">
+          <div class="callout rose">
+            <p><strong>Do not install forwarded APKs.</strong> A file shared through a messaging app or a third-party mirror cannot be verified as the official build. Wait for the Google Play listing. This website will not publish a “download APK” button.</p>
+          </div>
+          <div class="callout">
+            <p><strong>Current release status.</strong> Google Play publication has not occurred. This page does not claim that Biyas Planner is available, verified by Google, or approved by Google Play.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>

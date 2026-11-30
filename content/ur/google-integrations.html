@@ -1,0 +1,173 @@
+  <section class="page-hero">
+    <div class="shell">
+      <nav class="breadcrumb" aria-label="بریڈ کرمب"><a href="/ur/index.html">ہوم</a><span>/</span><span>گوگل انٹیگریشن</span></nav>
+      <p class="eyebrow">گوگل اکاؤنٹ رسائی · اختیاری</p>
+      <h1>گوگل رسائی، بغیر کسی ابہام کے۔</h1>
+      <p class="lead">بیاس پلانر دو مخصوص کاموں کے لیے گوگل اکاؤنٹ جوڑ سکتا ہے: منتخب منصوبوں کی کاپی گوگل کیلنڈر میں رکھنا، اور آپ کی اپنی گوگل ڈرائیو میں پاس ورڈ سے انکرپٹ بیک اپ محفوظ کرنا۔ پلانر کے کام کے لیے ان میں سے کوئی بھی لازمی نہیں۔</p>
+      <div class="chip-row">
+        <span class="chip">اختیاری</span>
+        <span class="chip">ایپ لاک سے الگ</span>
+        <span class="chip">ڈویلپر کی رسائی نہیں</span>
+        <span class="chip">کسی بھی وقت منسوخ</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="shell">
+      <div class="callout rose reveal">
+        <p><strong>تصدیق کی صورتحال۔</strong> بیاس پلانر نے ابھی گوگل OAuth تصدیق مکمل نہیں کی۔ جب تک گوگل ایپلیکیشن منظور نہ کرے، اجازت کے دوران صارف کو معیاری “Google hasn’t verified this app” انتباہ نظر آ سکتا ہے۔ یہ ویب سائٹ اس اسکرین کو چھپاتی، بائی پاس کرتی یا نقل نہیں کرتی۔ تصدیق گوگل کا الگ جائزہ عمل ہے؛ اس ویب سائٹ کی تکمیل اس جائزے کی تکمیل نہیں۔</p>
+      </div>
+
+      <div class="section-head reveal" style="margin-top:2.4rem">
+        <p class="eyebrow">عین مطابق درخواست</p>
+        <h2>تین قسم کی رسائی، الگ الگ مقاصد کے ساتھ۔</h2>
+        <p class="lead">اینڈرائیڈ سورس نیچے دیے گئے scopes طلب کرتا ہے۔ جدول عین API scopes کو بنیادی Google Sign-In ای میل رسائی سے الگ کرتا ہے، جو جڑے ہوئے اکاؤنٹ کو دکھانے کے لیے استعمال ہوتی ہے۔</p>
+      </div>
+
+      <div class="table-wrap reveal">
+        <table>
+          <thead><tr><th>رسائی</th><th>عین شناخت</th><th>گوگل سروس</th><th>درجہ بندی</th><th>مقصد</th></tr></thead>
+          <tbody>
+            <tr>
+              <td>کیلنڈر</td>
+              <td><code>https://www.googleapis.com/auth/calendar</code></td>
+              <td>Google Calendar API v3</td>
+              <td>حساس (Sensitive)</td>
+              <td>ایک مخصوص “Biyas Planner” کیلنڈر بنانا اور اس میں منتخب پلانر ایونٹس لکھنا۔</td>
+            </tr>
+            <tr>
+              <td>ڈرائیو ایپ ڈیٹا</td>
+              <td><code>https://www.googleapis.com/auth/drive.appdata</code></td>
+              <td>Google Drive API v3</td>
+              <td>غیر حساس</td>
+              <td>ایپ کے نجی <code>appDataFolder</code> میں انکرپٹڈ بیک اپ فائلیں اپ لوڈ، فہرست، ڈاؤن لوڈ اور پرانی فائلیں حذف کرنا۔</td>
+            </tr>
+            <tr>
+              <td>سائن اِن ای میل</td>
+              <td><code>email</code> بذریعہ Google Sign-In <code>requestEmail()</code></td>
+              <td>Google Sign-In</td>
+              <td>غیر حساس</td>
+              <td>جڑا ہوا اکاؤنٹ دکھانا اور کیلنڈر mappings کو اسی اکاؤنٹ سے منسلک کرنا۔ Gmail، Contacts یا پروفائل تصویر کا scope طلب نہیں کیا جاتا۔</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="reveal" style="font-size:0.8rem;color:var(--muted-2)">Scope درجہ بندی 30 نومبر 2026 کو گوگل کی شائع شدہ Drive اور Calendar scope دستاویزات اور OAuth تصدیق رہنمائی کے مطابق جانچی گئی۔ گوگل درجہ بندی بدل سکتا ہے؛ تصدیقی پیکیج میں یہی تاریخ درج ہے۔</p>
+
+      <div class="grid grid-2" style="margin-top:2rem">
+        <div class="card reveal">
+          <span class="icon-tile"><svg aria-hidden="true"><use href="#i-lock"></use></svg></span>
+          <h3>گوگل ایپ لاک نہیں ہے</h3>
+          <p>بیاس پلانر کا PIN، پاس ورڈ، ریکوری سوالات اور اختیاری بایو میٹرک اَن لاک مقامی سیکیورٹی کنٹرولز ہیں۔ گوگل جوڑنے سے یہ تبدیل نہیں ہوتے، اور گوگل سے سائن آؤٹ کرنے سے پلانر کھلتا یا مٹتا نہیں۔</p>
+        </div>
+        <div class="card reveal" style="--delay:60ms">
+          <span class="icon-tile gold"><svg aria-hidden="true"><use href="#i-check"></use></svg></span>
+          <h3>گوگل اکاؤنٹ نہ ہو تو بھی پلانر چلتا ہے</h3>
+          <p>ڈیش بورڈ، کیلنڈر، ٹاسکس، عادات، الارم، مالیات، قرآن کے اوزار، ویجٹس، تھیمز اور مقامی بیک اپ کسی گوگل اجازت کے بغیر کام کرتے ہیں۔ ایپ شروع کرنے کے لیے گوگل لاگ اِن لازمی نہیں۔</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-tight">
+    <div class="shell">
+      <div class="split">
+        <div class="reveal">
+          <p class="eyebrow">گوگل کیلنڈر</p>
+          <h2>منتخب منصوبوں کی یک طرفہ کاپی۔</h2>
+          <p class="lead">کیلنڈر sync ایک ایکسپورٹ ہے، دو طرفہ آئینہ نہیں۔ بیاس پلانر “Biyas Planner” نام کا کیلنڈر تلاش یا بنا کر منتخب پلانر ریکارڈز اس میں لکھتا ہے، اور مقامی mapping رکھتا ہے تاکہ بعد کی تبدیلیاں اسی Google ایونٹ کو اپ ڈیٹ کریں۔</p>
+          <ul class="check-list">
+            <li>پلانر ریکارڈز کے مطابق Google Calendar میں ایونٹس <strong>بنائے، اپ ڈیٹ اور حذف</strong> کیے جاتے ہیں۔</li>
+            <li>ایپ اپنے مخصوص کیلنڈر کو ڈھونڈنے یا بنانے کے لیے صرف کیلنڈر فہرست کا summary اور access role پڑھتی ہے۔ Google Calendar کے ایونٹس پلانر میں درآمد نہیں کیے جاتے۔</li>
+            <li>ایونٹ کا عنوان، تفصیل، آغاز و اختتام کا وقت اور ڈیوائس کا ٹائم زون گوگل کو بھیجا جاتا ہے۔</li>
+            <li>دستی sync دستیاب ہے؛ خودکار sync اختیاری ہے اور فعال ہونے پر Android WorkManager کے ذریعے زیادہ سے زیادہ ہر گھنٹے چلتا ہے۔</li>
+            <li>Sync کی اقسام الگ الگ فعال کی جا سکتی ہیں: الارم، یاد دہانیاں، شیڈول شدہ پیغامات، ٹاسکس، کاؤنٹ ڈاؤن اور عادات۔</li>
+          </ul>
+        </div>
+        <div class="split-media reveal">
+          <div class="card">
+            <h3>ڈیٹا کہاں رہتا ہے</h3>
+            <p>Google ایونٹس آپ کے Google Calendar اکاؤنٹ میں رہتے ہیں۔ بیاس پلانر ایک چھوٹی مقامی mapping جدول رکھتا ہے (اکاؤنٹ ای میل، کیلنڈر ID، ایونٹ ID، حیثیت اور اوقات) تاکہ درست ایونٹ اپ ڈیٹ کر سکے۔</p>
+            <p>Access tokens sync کے وقت Google Play services کے ذریعے حاصل کیے جاتے ہیں۔ بیاس پلانر Google کا access token اپنے ڈیٹا بیس یا ترجیحات میں نہیں لکھتا۔</p>
+            <p class="card-note">اگر آپ پلانر ریکارڈ حذف کریں اور sync چلائیں تو mapped Google ایونٹ حذف ہو جاتا ہے۔ آٹو sync بند کرنا آگے کے sync روکتا ہے مگر پہلے سے موجود ایونٹس حذف نہیں کرتا۔</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="shell">
+      <div class="split reverse">
+        <div class="split-media reveal">
+          <div class="card">
+            <h3>ڈیٹا کہاں رہتا ہے</h3>
+            <p>بیک اپ گوگل ڈرائیو کے اس پوشیدہ <code>appDataFolder</code> میں رکھے جاتے ہیں جو گوگل اس ایپلیکیشن کے لیے مخصوص کرتا ہے۔ بیاس پلانر آپ کی دیگر ڈرائیو فائلیں دیکھ یا پڑھ نہیں سکتا، اور دیگر ایپس Drive کے ذریعے یہ بیک اپ فائلیں نہیں دیکھ سکتیں۔</p>
+            <p>ایپ زیادہ سے زیادہ تین اپ لوڈ شدہ بیک اپ رکھتی ہے: کامیاب اپ لوڈ کے بعد یہ ایپ کی بیک اپ فائلیں فہرست کر کے پرانی حذف کر دیتی ہے۔ بیک اپ پاس ورڈ شیڈول شدہ بیک اپ کے لیے ڈیوائس پر مقامی طور پر رکھا جاتا ہے؛ یہ گوگل یا ڈویلپر کو نہیں بھیجا جاتا۔</p>
+            <p class="card-note">ایک الگ بیک اپ کو حذف کرنے کا کنٹرول اس وقت ایپ میں موجود نہیں۔ یہ حد ڈیٹا حذف کی رہنمائی اور Play readiness رپورٹ میں درج ہے، اسے دستیاب قرار نہیں دیا گیا۔</p>
+          </div>
+        </div>
+        <div class="reveal">
+          <p class="eyebrow">گوگل ڈرائیو</p>
+          <h2>آپ کی اپنی اسٹوریج میں انکرپٹڈ بیک اپ۔</h2>
+          <p class="lead">ڈرائیو صرف اسی وقت استعمال ہوتی ہے جب آپ اسے جوڑیں اور بیک اپ کا انتخاب کریں۔ بیاس پلانر اپنے ریکارڈز کا JSON snapshot بناتا ہے، اسے آپ کے مقرر کردہ پاس ورڈ سے انکرپٹ کرتا ہے، اور انکرپٹڈ envelope ایپ کے نجی ڈرائیو فولڈر میں اپ لوڈ کرتا ہے۔</p>
+          <ul class="check-list">
+            <li>بیک اپ پاس ورڈ آپ کے گوگل پاس ورڈ اور ایپ پاس ورڈ سے الگ ہے۔ اسے بھولنے سے موجودہ بیک اپ ناقابلِ بحالی ہو جاتے ہیں۔</li>
+            <li>انکرپشن PBKDF2-HMAC-SHA256 (120,000 iterations) اور AES-256-GCM authenticated encryption استعمال کرتی ہے۔</li>
+            <li>بحالی صرف بیاس پلانر کی بنائی فائلیں فہرست کرتی ہے، منتخب envelope ڈاؤن لوڈ کرتی ہے، پاس ورڈ پوچھتی ہے اور snapshot درآمد کرتی ہے۔</li>
+            <li>خودکار بیک اپ اختیاری ہے: روزانہ، ہفتہ وار، ماہانہ یا ہر چھ ماہ، Android WorkManager شیڈولنگ کے تابع۔</li>
+            <li>ڈویلپر کا کوئی بیک اپ سرور اور آپ کی ڈرائیو فائلوں کی کوئی ڈویلپر کاپی نہیں۔</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-tight">
+    <div class="shell">
+      <div class="section-head reveal">
+        <p class="eyebrow">آپ کا اختیار</p>
+        <h2>منقطع کریں، منسوخ کریں، حذف کریں — الگ الگ۔</h2>
+        <p class="lead">اکاؤنٹ منقطع کرنا، گوگل کی اجازت منسوخ کرنا اور موجودہ ڈیٹا حذف کرنا تین مختلف کام ہیں۔ بیاس پلانر یہ فرق واضح رکھنے کی کوشش کرتا ہے بجائے اس کے کہ ایک عمل سب کچھ کرنے کا تاثر دے۔</p>
+      </div>
+      <div class="grid grid-3">
+        <article class="card reveal">
+          <h3>ایپ میں منقطع کریں</h3>
+          <p>“Disconnect Account” مقامی طور پر محفوظ گوگل اکاؤنٹ اور بیک اپ ترتیبات صاف کرتا ہے، شیڈول شدہ کلاؤڈ بیک اپ روکتا ہے اور کیلنڈر اکاؤنٹ کا استعمال بند کرتا ہے۔ موجودہ Drive فائلیں اور Google Calendar ایونٹس محفوظ رہتے ہیں۔</p>
+        </article>
+        <article class="card reveal" style="--delay:60ms">
+          <h3>گوگل رسائی منسوخ کریں</h3>
+          <p><a href="https://myaccount.google.com/connections" target="_blank">Google Account connections</a> کھولیں اور Biyas Planner ہٹائیں۔ یہ آگے کی اجازت روکتا ہے۔ اس سے ایپ کا پلان ڈیٹا، Google میں لکھے گئے کیلنڈر ایونٹس یا Drive میں موجود بیک اپ فائلیں خودبخود حذف نہیں ہوتیں۔</p>
+        </article>
+        <article class="card reveal" style="--delay:120ms">
+          <h3>ڈیٹا حذف کریں</h3>
+          <p>ایپ میں پلانر ریکارڈز حذف کریں، Google Calendar میں synced ایونٹس حذف کریں، اور مقامی ڈیٹا بیس ہٹانے کے لیے ایپ اسٹوریج صاف کریں۔ دستیاب اقدامات اور کلاؤڈ بیک اپ کی موجودہ حد کے لیے <a href="/ur/data-deletion.html">ڈیٹا حذف اور رسائی منسوخی</a> دیکھیں۔</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="shell narrow">
+      <div class="reveal">
+        <p class="eyebrow">Google API Services User Data Policy</p>
+        <h2>محدود استعمال (Limited Use)</h2>
+        <p><strong>Biyas Planner’s use and transfer to any other app of information received from Google APIs will adhere to the <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank">Google API Services User Data Policy</a>, including the Limited Use requirements.</strong></p>
+        <p>عملی طور پر بیاس پلانر میں Google user data صرف اوپر بیان کردہ دو صارف-facing خصوصیات کے لیے استعمال ہوتا ہے۔ اسے فروخت نہیں کیا جاتا، اشتہارات کے لیے استعمال نہیں کیا جاتا، غیر متعلقہ profiles بنانے کے لیے استعمال نہیں کیا جاتا، اور محض ایپ کی اختیاری بیرونی API انٹیگریشنز فعال ہونے کی وجہ سے انہیں منتقل نہیں کیا جاتا۔ ایپ میں کوئی اشتہاری یا اینالیٹکس SDK نہیں۔</p>
+        <p>کیلنڈر ڈیٹا Google Calendar میں لکھا جاتا ہے؛ ایپ دیگر کیلنڈرز واپس پلانر میں نہیں پڑھتی۔ Drive بیک اپ اپ لوڈ سے پہلے انکرپٹ ہوتے ہیں اور ڈویلپر انہیں نہیں پڑھتا۔ کوئی انسان Google user data نہیں پڑھتا سوائے اس کے کہ صارف خود ایپ میں دیکھے، سیکیورٹی کے لیے ضروری ہو، یا قانون کا تقاضا ہو۔</p>
+        <p>مقامی ڈیٹا، کیلنڈر ایونٹس اور Drive فائلوں کو حذف کرنے کی درخواستیں <a href="/ur/data-deletion.html">ڈیٹا حذف کے صفحے</a> کے طریقوں سے نمٹائی جاتی ہیں۔ ڈویلپر صارف کی Google Drive app-data فولڈر یا Google Calendar تک رسائی نہیں رکھتا، اس لیے صارف کی طرف سے دور سے حذف نہیں کر سکتا۔</p>
+      </div>
+
+      <div class="callout reveal">
+        <p><strong>Scope نوٹ۔</strong> Calendar API scope <code>auth/calendar</code> وسیع ہے۔ بیاس پلانر اسے صرف اپنے مخصوص کیلنڈر کو ڈھونڈنے یا بنانے اور اس کے اندر ایونٹس کے انتظام کے لیے استعمال کرتا ہے؛ یہ آپ کے دیگر کیلنڈرز دکھاتا یا درآمد نہیں کرتا۔ تصدیقی پیکیج میں scope-minimization جائزہ شامل ہے، جس میں آئندہ ایپ اپ ڈیٹ میں زیادہ محدود Calendar scope کا امکان بھی ہے۔ یہ ویب سائٹ اینڈرائیڈ ایپلیکیشن کے scopes تبدیل نہیں کرتی۔</p>
+      </div>
+
+      <div class="callout rose reveal">
+        <p><strong>آگے منتقلی (Onward transfer)۔</strong> Google سے حاصل کیلنڈر ڈیٹا خودبخود اختیاری بیرونی API انٹیگریشنز کو نہیں بھیجا جاتا۔ وہ انٹیگریشنز الگ سے ٹاسکس، اخراجات اور کاؤنٹ ڈاؤن کے لیے ترتیب دی جاتی ہیں۔ اگر آئندہ کوئی ایپ تبدیلی Google ڈیٹا مختلف طریقے سے استعمال کرے، تو یہ پالیسی اور ایپ کے اندر disclosure اپ ڈیٹ کرنا اور اس استعمال سے پہلے اجازت لینا ضروری ہوگا۔</p>
+      </div>
+
+      <p class="reveal"><a class="hairline-link" href="/ur/privacy.html">مکمل پرائیویسی پالیسی پڑھیں
+        <svg class="arrow" aria-hidden="true"><use href="#i-arrow"></use></svg></a></p>
+    </div>
+  </section>
